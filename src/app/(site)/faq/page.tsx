@@ -25,9 +25,9 @@ export default async function FaqPage() {
   return (
     <>
       <PageHero eyebrow="FAQ" title="Frequently asked questions" description="Everything you need to know about working with Nexora Infotech. Can't find your answer? Ask our AI assistant or contact our team.">
-        <nav aria-label="FAQ categories" className="mt-10 flex flex-wrap justify-center gap-2">
+        <nav aria-label="FAQ categories" className="flex max-w-md flex-wrap gap-x-5 gap-y-2 lg:justify-end">
           {categories.map((c) => (
-            <a key={c} href={`#${slug(c)}`} className="rounded-full border border-line bg-white px-4 py-2 text-sm font-medium text-slate-600 shadow-soft transition hover:border-secondary hover:text-accent">
+            <a key={c} href={`#${slug(c)}`} className="link-underline text-sm font-medium text-slate-600 hover:text-ink">
               {c}
             </a>
           ))}
@@ -35,13 +35,13 @@ export default async function FaqPage() {
       </PageHero>
 
       <section className="pb-24" aria-label="Questions">
-        <div className="container-x max-w-4xl space-y-14">
+        <div className="container-x space-y-20">
           {categories.map((c) => (
-            <div key={c} id={slug(c)} className="scroll-mt-28">
-              <Reveal>
-                <h2 className="mb-5 text-2xl font-bold">{c}</h2>
+            <div key={c} id={slug(c)} className="grid scroll-mt-28 gap-6 lg:grid-cols-12">
+              <Reveal className="lg:col-span-4">
+                <h2 className="font-display text-2xl font-bold tracking-[-0.03em] lg:sticky lg:top-32">{c}</h2>
               </Reveal>
-              <FaqAccordion items={settings.faqs.filter((f) => f.category === c)} />
+              <FaqAccordion className="lg:col-span-8" items={settings.faqs.filter((f) => f.category === c)} />
             </div>
           ))}
         </div>

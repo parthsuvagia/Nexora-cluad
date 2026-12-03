@@ -17,8 +17,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
 
   return (
     <footer className="relative overflow-hidden border-t border-line bg-white">
-      <div aria-hidden className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[60rem] -translate-x-1/2 rounded-full bg-sky-100/60 blur-3xl" />
-      <div className="container-x relative grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.2fr_1.3fr]">
+      <div className="container-x relative grid gap-12 py-20 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.2fr_1.3fr]">
         <div>
           <Logo />
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted">{settings.tagline} We design and build websites, software, CRMs and web applications that help businesses grow.</p>
@@ -39,7 +38,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
         </div>
 
         <div>
-          <h3 className="text-sm font-semibold uppercase tracking-wider text-ink">Company</h3>
+          <h3 className="text-sm font-semibold text-ink">Company</h3>
           <ul className="mt-5 space-y-3 text-sm">
             {navLinks.map((l) => (
               <li key={l.href}>
@@ -52,7 +51,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
         </div>
 
         <div>
-          <h3 className="text-sm font-semibold uppercase tracking-wider text-ink">Services</h3>
+          <h3 className="text-sm font-semibold text-ink">Services</h3>
           <ul className="mt-5 space-y-3 text-sm">
             {services.map((s) => (
               <li key={s.slug}>
@@ -65,7 +64,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
         </div>
 
         <div>
-          <h3 className="text-sm font-semibold uppercase tracking-wider text-ink">Get in touch</h3>
+          <h3 className="text-sm font-semibold text-ink">Get in touch</h3>
           <ul className="mt-5 space-y-4 text-sm">
             <li>
               <a href={`tel:${settings.phoneHref}`} className="flex items-start gap-3 text-muted transition hover:text-accent">
@@ -84,7 +83,10 @@ export function Footer({ settings }: { settings: SiteSettings }) {
           </ul>
         </div>
       </div>
-      <div className="border-t border-line">
+      <div aria-hidden className="container-x select-none overflow-hidden">
+        <p className="translate-y-[18%] whitespace-nowrap bg-gradient-to-b from-sky-200/80 to-white bg-clip-text font-display text-[min(26vw,20rem)] font-extrabold leading-[0.8] tracking-[-0.06em] text-transparent">Nexora</p>
+      </div>
+      <div className="relative border-t border-line bg-white">
         <div className="container-x flex flex-col items-center justify-between gap-3 py-6 text-xs text-muted sm:flex-row">
           <p>© {new Date().getFullYear()} Nexora Infotech. All rights reserved.</p>
           <p>Designed & developed in Surat, India.</p>

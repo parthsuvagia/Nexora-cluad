@@ -15,13 +15,13 @@ export default async function PortfolioPage() {
   return (
     <>
       <PageHero eyebrow="Portfolio" title="Work that turns ideas into digital products" description="Browse the kinds of websites, platforms and software solutions we design and build for growing businesses." />
-      <section className="pb-20" aria-label="Projects">
+      <section className="pb-24" aria-label="Projects">
         <div className="container-x">
           <PortfolioGrid />
         </div>
       </section>
-      <StatsSection />
-      <div className="pt-16">
+      <StatsSection className="pb-24 sm:pb-32" />
+      <div>
         <CtaSection title="Have a project in mind?" text="Let's turn it into your next success story. Tell us what you want to build and we'll show you how." phoneHref={settings.phoneHref} />
       </div>
     </>

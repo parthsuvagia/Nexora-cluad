@@ -6,9 +6,8 @@ import { useEffect } from "react";
 let hasNavigated = false;
 
 /**
- * Smooth page transition between public routes. The very first page load is
- * rendered without the entrance animation so content is visible immediately
- * (better LCP); client-side navigations animate in.
+ * Page transition between public routes: a brand-blue panel sweeps up and away
+ * while the new page settles in. The first load skips it (the splash covers it).
  */
 export default function Template({ children }: { children: React.ReactNode }) {
   const animateIn = hasNavigated;
@@ -16,12 +15,23 @@ export default function Template({ children }: { children: React.ReactNode }) {
     hasNavigated = true;
   }, []);
   return (
-    <motion.div
-      initial={animateIn ? { opacity: 0, y: 14 } : false}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-    >
-      {children}
-    </motion.div>
+    <>
+      {animateIn && (
+        <motion.div
+          aria-hidden
+          className="pointer-events-none fixed inset-0 z-[90] origin-top bg-accent"
+          initial={{ scaleY: 1 }}
+          animate={{ scaleY: 0 }}
+          transition={{ duration: 0.75, ease: [0.76, 0, 0.24, 1] }}
+        />
+      )}
+      <motion.div
+        initial={animateIn ? { opacity: 0, y: 40 } : false}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: animateIn ? 0.25 : 0 }}
+      >
+        {children}
+      </motion.div>
+    </>
   );
 }

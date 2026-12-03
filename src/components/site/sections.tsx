@@ -1,46 +1,56 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Check, Quote } from "lucide-react";
 import { processSteps, stats, techStack, whyChoose, type SiteSettings } from "@/content/site";
-import { services } from "@/content/services";
-import { Counter, Reveal, Stagger, StaggerItem, TiltCard } from "@/components/ui/motion";
-import { Icon } from "@/components/ui/icon";
+import { projects, type Project } from "@/content/portfolio";
+import { projectShot, shots } from "@/content/media";
+import { Counter, ImageReveal, LineReveal, MountReveal, Parallax, Reveal, Stagger, StaggerItem, VelocityMarquee } from "@/components/ui/motion";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { cn } from "@/lib/utils";
 
+/* ------------------------------------------------------------------ */
+/* Inner-page hero                                                     */
+/* ------------------------------------------------------------------ */
+
 export function PageHero({ eyebrow, title, description, children }: { eyebrow: string; title: string; description?: string; children?: React.ReactNode }) {
   return (
-    <section className="relative overflow-hidden pb-16 pt-36 sm:pb-20 sm:pt-44">
-      <div aria-hidden className="grid-bg noise-mask absolute inset-0" />
-      <div aria-hidden className="absolute -top-32 left-1/2 h-[28rem] w-[48rem] -translate-x-1/2 rounded-full bg-gradient-to-br from-sky-200/70 via-cyan-100/60 to-transparent blur-3xl animate-float-slow" />
-      <div className="container-x relative text-center">
-        <Reveal>
-          <span className="eyebrow">
-            <span className="size-1.5 rounded-full bg-secondary" aria-hidden /> {eyebrow}
-          </span>
-        </Reveal>
-        <Reveal delay={0.08}>
-          <h1 className="mx-auto mt-6 max-w-4xl text-4xl font-extrabold leading-[1.1] sm:text-5xl lg:text-6xl">{title}</h1>
-        </Reveal>
-        {description && (
-          <Reveal delay={0.16}>
-            <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">{description}</p>
-          </Reveal>
+    <section className="relative pb-16 pt-36 sm:pb-24 sm:pt-48">
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[34rem] bg-[radial-gradient(60%_60%_at_85%_0%,rgba(186,230,253,0.55),transparent_70%)]" />
+      <div className="container-x">
+        <MountReveal y={12}>
+          <span className="kicker">{eyebrow}</span>
+        </MountReveal>
+        <h1 className="t-h1 mt-6 max-w-5xl">
+          <LineReveal text={title} trigger="mount" delay={0.1} />
+        </h1>
+        {(description || children) && (
+          <div className="mt-10 grid gap-8 border-t border-slate-200 pt-8 lg:grid-cols-[1fr_auto] lg:items-end">
+            {description && (
+              <MountReveal delay={0.45}>
+                <p className="t-lead max-w-2xl">{description}</p>
+              </MountReveal>
+            )}
+            {children && <MountReveal delay={0.55}>{children}</MountReveal>}
+          </div>
         )}
-        {children && <Reveal delay={0.24}>{children}</Reveal>}
       </div>
     </section>
   );
 }
 
-export function StatsSection({ compact = false }: { compact?: boolean }) {
+/* ------------------------------------------------------------------ */
+/* Stats                                                               */
+/* ------------------------------------------------------------------ */
+
+export function StatsSection({ compact = false, className }: { compact?: boolean; className?: string }) {
   return (
-    <section aria-label="Company statistics" className={cn(compact ? "py-6" : "py-10 sm:py-14")}>
+    <section aria-label="Company statistics" className={cn(compact ? "py-8" : "py-14 sm:py-20", className)}>
       <div className="container-x">
-        <Stagger className="glass grid divide-y divide-sky-100 rounded-[2rem] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-          {stats.map((s) => (
-            <StaggerItem key={s.label} className="px-6 py-8 text-center sm:py-10">
-              <Counter value={s.value} suffix={s.suffix} className="font-display text-5xl font-extrabold text-gradient sm:text-6xl" />
-              <p className="mt-2 text-sm font-medium text-muted sm:text-base">{s.label}</p>
+        <Stagger className="grid border-y border-slate-200 sm:grid-cols-3">
+          {stats.map((s, i) => (
+            <StaggerItem key={s.label} className={cn("py-8 sm:px-8 sm:py-10", i > 0 && "border-t border-slate-200 sm:border-l sm:border-t-0", i === 0 && "sm:pl-0")}>
+              <Counter value={s.value} suffix={s.suffix} className="font-display text-6xl font-extrabold tracking-[-0.05em] text-ink sm:text-7xl" />
+              <p className="mt-3 text-sm font-medium text-muted sm:text-base">{s.label}</p>
             </StaggerItem>
           ))}
         </Stagger>
@@ -49,123 +59,147 @@ export function StatsSection({ compact = false }: { compact?: boolean }) {
   );
 }
 
-export function ServicesGrid({ summaries = {} }: { summaries?: Record<string, string> }) {
-  return (
-    <Stagger className="grid gap-5 md:grid-cols-2 lg:grid-cols-6">
-      {services.map((s, i) => (
-        <StaggerItem key={s.slug} className={cn(i < 2 ? "lg:col-span-3" : "lg:col-span-2")}>
-          <TiltCard className="h-full rounded-[var(--radius-card)]">
-            <Link
-              href={`/services/${s.slug}`}
-              className="card relative flex h-full flex-col overflow-hidden p-7 transition-colors duration-300 hover:border-sky-200"
-            >
-              <div className={cn("absolute -right-12 -top-12 size-40 rounded-full bg-gradient-to-br opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-40", s.accent)} aria-hidden />
-              <div className="flex items-start justify-between">
-                <span className={cn("grid size-14 place-items-center rounded-2xl bg-gradient-to-br text-white shadow-glow transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110", s.accent)}>
-                  <Icon name={s.icon} className="size-6" />
-                </span>
-                <span className="grid size-10 place-items-center rounded-full border border-line text-slate-400 transition-all duration-300 group-hover:border-secondary group-hover:bg-secondary group-hover:text-white">
-                  <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:rotate-45" aria-hidden />
-                </span>
-              </div>
-              <h3 className="mt-6 text-xl font-bold">{s.name}</h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-muted">{summaries[s.slug] || s.short}</p>
-              <ul className="mt-5 flex flex-wrap gap-2">
-                {s.offerings.slice(0, i < 2 ? 5 : 3).map((o) => (
-                  <li key={o} className="rounded-full bg-sky-light/70 px-3 py-1 text-xs font-medium text-accent">
-                    {o}
-                  </li>
-                ))}
-              </ul>
-            </Link>
-          </TiltCard>
-        </StaggerItem>
-      ))}
-    </Stagger>
-  );
+/* ------------------------------------------------------------------ */
+/* Selected work                                                       */
+/* ------------------------------------------------------------------ */
+
+export function ProjectImage({ project, sizes = "100vw", className }: { project: Project; sizes?: string; className?: string }) {
+  const shot = shots[projectShot[project.visual]];
+  return <Image src={shot.src} alt={`${project.name}: ${shot.alt}`} width={shot.w} height={shot.h} sizes={sizes} className={cn("h-auto w-full", className)} />;
 }
 
-export function WhyChooseSection() {
+export function WorkShowcase({ slugs }: { slugs: string[] }) {
+  const items = slugs.map((s) => projects.find((p) => p.slug === s)).filter(Boolean) as Project[];
   return (
-    <section className="section relative overflow-hidden" aria-labelledby="why-title">
-      <div className="container-x">
-        <SectionHeading eyebrow="Why Nexora" title={<span id="why-title">Why businesses choose <span className="text-gradient">Nexora Infotech</span></span>} description="We combine design excellence, engineering discipline and genuine partnership to deliver technology that moves your business forward." />
-        <Stagger className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {whyChoose.map((w) => (
-            <StaggerItem key={w.title}>
-              <div className="group card h-full p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
-                <span className="grid size-12 place-items-center rounded-xl bg-sky-light text-accent transition-all duration-300 group-hover:bg-gradient-to-br group-hover:from-primary group-hover:to-accent group-hover:text-white">
-                  <Icon name={w.icon} className="size-5 transition-transform duration-500 group-hover:scale-110" />
-                </span>
-                <h3 className="mt-5 text-lg font-bold">{w.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{w.text}</p>
-              </div>
-            </StaggerItem>
-          ))}
-        </Stagger>
-      </div>
-    </section>
-  );
-}
-
-export function ProcessSection() {
-  return (
-    <section className="section relative overflow-hidden bg-white" aria-labelledby="process-title">
-      <div aria-hidden className="grid-bg noise-mask absolute inset-0 opacity-70" />
-      <div className="container-x relative">
-        <SectionHeading eyebrow="Our Process" title={<span id="process-title">A proven process from idea to launch</span>} description="Six clear stages keep your project transparent, predictable and focused on results." />
-        <div className="relative mt-16">
-          <div aria-hidden className="absolute left-6 top-0 h-full w-px bg-gradient-to-b from-primary via-sky-200 to-transparent lg:left-0 lg:top-7 lg:h-px lg:w-full lg:bg-gradient-to-r" />
-          <Stagger className="grid gap-8 lg:grid-cols-6 lg:gap-5">
-            {processSteps.map((p, i) => (
-              <StaggerItem key={p.title} className="relative pl-16 lg:pl-0">
-                <div className="absolute left-0 top-0 grid size-12 place-items-center rounded-2xl border border-sky-200 bg-white font-display text-lg font-bold text-accent shadow-soft lg:relative lg:size-14">
-                  {String(i + 1).padStart(2, "0")}
-                </div>
-                <h3 className="text-base font-bold lg:mt-6">{p.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{p.text}</p>
-              </StaggerItem>
-            ))}
-          </Stagger>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function TechMarquee() {
-  const items = [...techStack, ...techStack];
-  return (
-    <div className="relative overflow-hidden py-4 [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]" aria-label="Technologies we work with">
-      <div className="flex w-max animate-marquee gap-3 hover:[animation-play-state:paused]">
-        {items.map((t, i) => (
-          <span key={i} className="whitespace-nowrap rounded-full border border-line bg-white px-5 py-2.5 text-sm font-semibold text-slate-600 shadow-soft" aria-hidden={i >= techStack.length}>
-            {t}
-          </span>
-        ))}
-      </div>
+    <div className="space-y-24 sm:space-y-36">
+      {items.map((p, i) => {
+        const href = p.url || `/contact?project=${encodeURIComponent(p.name)}`;
+        const flip = i % 2 === 1;
+        return (
+          <article key={p.slug} className={cn("grid items-center gap-10 lg:grid-cols-12 lg:gap-14")}>
+            <div className={cn("lg:col-span-8", flip && "lg:order-2")}>
+              <Link href={href} className="group block" aria-label={`${p.name}: ${p.url ? "view project" : "start a similar project"}`}>
+                <ImageReveal className="rounded-[1.25rem] bg-sky-light">
+                  <div className="p-4 sm:p-8 lg:p-10">
+                    <Parallax offset={24}>
+                      <div className="frame transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.025]">
+                        <ProjectImage project={p} sizes="(min-width: 1024px) 60vw, 100vw" />
+                      </div>
+                    </Parallax>
+                  </div>
+                </ImageReveal>
+              </Link>
+            </div>
+            <div className={cn("lg:col-span-4", flip && "lg:order-1")}>
+              <Reveal>
+                <p className="text-sm font-medium text-muted">
+                  {p.category}
+                  {p.sample && <span className="ml-2 rounded-full border border-slate-300 px-2 py-0.5 text-xs text-slate-500">Concept</span>}
+                </p>
+                <h3 className="t-h3 mt-4">{p.name}</h3>
+                <p className="mt-4 leading-relaxed text-muted">{p.description}</p>
+                <p className="mt-5 text-sm text-slate-500">{p.tech.join(", ")}</p>
+                <Link href={href} className="group mt-8 inline-flex items-center gap-2 font-semibold text-ink">
+                  <span className="link-underline">{p.url ? "View project" : "Build something like this"}</span>
+                  <ArrowUpRight className="size-4 text-accent transition-transform duration-500 group-hover:rotate-45" aria-hidden />
+                </Link>
+              </Reveal>
+            </div>
+          </article>
+        );
+      })}
     </div>
   );
 }
 
+/* ------------------------------------------------------------------ */
+/* Why Nexora                                                          */
+/* ------------------------------------------------------------------ */
+
+export function WhyChooseSection() {
+  return (
+    <section className="section" aria-labelledby="why-title">
+      <div className="container-x">
+        <SectionHeading id="why-title" title="Why businesses choose Nexora Infotech" description="Design quality, engineering discipline and a team that stays with you after launch." />
+        <Stagger className="mt-16 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+          {whyChoose.map((w) => (
+            <StaggerItem key={w.title} className="border-t border-slate-200 py-8">
+              <h3 className="font-display text-xl font-bold tracking-[-0.02em]">{w.title}</h3>
+              <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">{w.text}</p>
+            </StaggerItem>
+          ))}
+        </Stagger>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Process (a real sequence, so it is numbered)                        */
+/* ------------------------------------------------------------------ */
+
+export function ProcessSection() {
+  return (
+    <section className="section bg-white" aria-labelledby="process-title">
+      <div className="container-x grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+        <div className="lg:sticky lg:top-32 lg:self-start">
+          <SectionHeading id="process-title" title="How a project runs, from first call to launch" description="Six clear stages keep your project transparent, predictable and focused on results. You see progress at every step." />
+        </div>
+        <ol className="border-t border-slate-200">
+          {processSteps.map((p, i) => (
+            <Reveal as="li" key={p.title} className="grid grid-cols-[3.5rem_1fr] gap-4 border-b border-slate-200 py-8 sm:grid-cols-[5rem_1fr] sm:py-10">
+              <span className="font-display text-sm font-bold tabular-nums text-accent">{String(i + 1).padStart(2, "0")}</span>
+              <div>
+                <h3 className="font-display text-2xl font-bold tracking-[-0.03em] sm:text-[1.7rem]">{p.title}</h3>
+                <p className="mt-3 max-w-lg leading-relaxed text-muted">{p.text}</p>
+              </div>
+            </Reveal>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Technology marquee                                                  */
+/* ------------------------------------------------------------------ */
+
+export function TechMarquee() {
+  return (
+    <div aria-label={`Technologies we work with: ${techStack.join(", ")}`} role="img" className="py-6">
+      <VelocityMarquee>
+        {techStack.map((t, i) => (
+          <span key={t} className="flex items-center whitespace-nowrap font-display text-5xl font-extrabold tracking-[-0.04em] sm:text-7xl lg:text-8xl">
+            <span className={i % 2 ? "text-transparent [-webkit-text-stroke:1.5px_#0ea5e9]" : "text-ink"}>{t}</span>
+            <span className="mx-6 inline-block size-3 rounded-full bg-primary sm:mx-10 sm:size-4" />
+          </span>
+        ))}
+      </VelocityMarquee>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Testimonials: only real ones are shown                              */
+/* ------------------------------------------------------------------ */
+
 export function Testimonials({ items }: { items: SiteSettings["testimonials"] }) {
-  if (!items.length) return null;
+  const real = items.filter((t) => !t.placeholder && t.quote.trim());
+  if (!real.length) return null;
   return (
     <section className="section" aria-labelledby="testimonials-title">
       <div className="container-x">
-        <SectionHeading eyebrow="Testimonials" title={<span id="testimonials-title">What our clients say</span>} description="Feedback from the businesses we've partnered with." />
-        <Stagger className="mt-14 grid gap-5 md:grid-cols-3">
-          {items.map((t, i) => (
+        <SectionHeading id="testimonials-title" title="What our clients say" />
+        <Stagger className="mt-14 grid gap-6 md:grid-cols-3">
+          {real.map((t, i) => (
             <StaggerItem key={i}>
-              <figure className={cn("card relative h-full p-7", t.placeholder && "border-dashed")}>
-                <Quote className="size-8 text-sky-200" aria-hidden />
-                <blockquote className={cn("mt-4 text-[0.95rem] leading-relaxed", t.placeholder ? "italic text-slate-400" : "text-slate-700")}>“{t.quote}”</blockquote>
-                <figcaption className="mt-6 flex items-center gap-3 border-t border-line pt-5">
-                  <span className="grid size-11 place-items-center rounded-full bg-gradient-to-br from-primary to-accent font-display font-bold text-white">{t.name.charAt(0)}</span>
-                  <span>
-                    <span className="block text-sm font-semibold text-ink">{t.name}</span>
-                    <span className="block text-xs text-muted">{t.role}</span>
-                  </span>
+              <figure className="h-full border-t border-slate-200 pt-8">
+                <Quote className="size-7 text-primary" aria-hidden />
+                <blockquote className="mt-5 text-lg leading-relaxed text-slate-700">“{t.quote}”</blockquote>
+                <figcaption className="mt-6">
+                  <span className="block font-semibold text-ink">{t.name}</span>
+                  <span className="block text-sm text-muted">{t.role}</span>
                 </figcaption>
               </figure>
             </StaggerItem>
@@ -178,12 +212,10 @@ export function Testimonials({ items }: { items: SiteSettings["testimonials"] })
 
 export function CheckList({ items, className }: { items: string[]; className?: string }) {
   return (
-    <ul className={cn("space-y-3", className)}>
+    <ul className={cn("border-t border-slate-200", className)}>
       {items.map((b) => (
-        <li key={b} className="flex items-start gap-3 text-sm text-slate-700 sm:text-base">
-          <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-gradient-to-br from-primary to-accent text-white">
-            <Check className="size-3" strokeWidth={3} aria-hidden />
-          </span>
+        <li key={b} className="flex items-start gap-4 border-b border-slate-200 py-4 text-slate-700 sm:text-[1.05rem]">
+          <Check className="mt-1 size-4 shrink-0 text-accent" strokeWidth={3} aria-hidden />
           {b}
         </li>
       ))}

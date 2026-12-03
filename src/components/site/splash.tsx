@@ -1,12 +1,20 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { animate, AnimatePresence, motion, useMotionValue, useTransform } from "framer-motion";
 import { useEffect, useState } from "react";
 import { LogoMark } from "@/components/site/logo";
+import { markSiteReady } from "@/components/ui/motion";
 
-/** Branded loading animation, shown once per browser session and kept short to protect page speed. */
+const ease = [0.76, 0, 0.24, 1] as const;
+
+/**
+ * Branded loader: logo and a 0–100 count, then a curtain lifts to reveal the page.
+ * Shown once per browser session and kept short to protect page speed.
+ */
 export function Splash() {
   const [show, setShow] = useState(true);
+  const count = useMotionValue(0);
+  const rounded = useTransform(count, (v) => String(Math.round(v)).padStart(3, "0"));
 
   useEffect(() => {
     let seen = false;
@@ -14,34 +22,37 @@ export function Splash() {
       seen = sessionStorage.getItem("nx-splash") === "1";
       sessionStorage.setItem("nx-splash", "1");
     } catch {}
-    const t = setTimeout(() => setShow(false), seen ? 0 : 1100);
-    return () => clearTimeout(t);
-  }, []);
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (seen || reduce) {
+      const t0 = setTimeout(() => {
+        setShow(false);
+        markSiteReady();
+      }, 0);
+      return () => clearTimeout(t0);
+    }
+    const controls = animate(count, 100, { duration: 1.1, ease: [0.65, 0, 0.35, 1] });
+    const t = setTimeout(() => setShow(false), 1250);
+    return () => {
+      controls.stop();
+      clearTimeout(t);
+    };
+  }, [count]);
 
   return (
-    <AnimatePresence>
+    <AnimatePresence onExitComplete={markSiteReady}>
       {show && (
         <motion.div
-          className="fixed inset-0 z-[100] grid place-items-center bg-surface"
-          exit={{ opacity: 0, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] } }}
+          className="fixed inset-0 z-[100] flex flex-col justify-between bg-accent p-6 text-white sm:p-10"
+          exit={{ y: "-100%", transition: { duration: 0.9, ease } }}
           aria-hidden
         >
-          <div className="flex flex-col items-center gap-5">
-            <motion.div
-              initial={{ scale: 0.6, rotate: -20, opacity: 0 }}
-              animate={{ scale: 1, rotate: 0, opacity: 1 }}
-              transition={{ type: "spring", stiffness: 200, damping: 16 }}
-              className="relative"
-            >
-              <span className="absolute inset-0 animate-pulse-ring rounded-2xl bg-sky-300" />
-              <LogoMark className="relative size-16" />
-            </motion.div>
-            <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-center">
-              <p className="font-display text-xl font-extrabold tracking-tight text-ink">Nexora Infotech</p>
-              <div className="mx-auto mt-3 h-1 w-36 overflow-hidden rounded-full bg-sky-100">
-                <motion.div className="h-full rounded-full bg-gradient-to-r from-primary to-accent" initial={{ width: "0%" }} animate={{ width: "100%" }} transition={{ duration: 0.9, ease: "easeInOut" }} />
-              </div>
-            </motion.div>
+          <motion.div className="flex items-center gap-3" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+            <LogoMark className="size-9 ring-1 ring-white/40" />
+            <span className="font-display text-lg font-bold tracking-tight">Nexora Infotech</span>
+          </motion.div>
+          <div className="flex items-end justify-between gap-6">
+            <p className="max-w-xs text-sm text-sky-100">Websites, software and CRM systems, built in Surat.</p>
+            <motion.span className="font-display text-7xl font-extrabold tabular-nums leading-none tracking-[-0.05em] sm:text-9xl">{rounded}</motion.span>
           </div>
         </motion.div>
       )}

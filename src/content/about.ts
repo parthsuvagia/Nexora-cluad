@@ -52,16 +52,19 @@ export const founders: Founder[] = [
   {
     name: "Parth Suvagia",
     role: "Co-Founder",
-    intro: "[Add Parth's introduction here: background, areas of expertise and the role they play at Nexora Infotech.]",
-    philosophy: "[Add Parth's leadership philosophy or a short quote about how they approach technology and clients.]",
+    // EDITABLE: add Parth's introduction and leadership philosophy. Empty fields are hidden on the site.
+    intro: "",
+    philosophy: "",
   },
   {
     name: "Vimla Shiroya",
     role: "Co-Founder",
-    intro: "[Add Vimla's introduction here: background, areas of expertise and the role they play at Nexora Infotech.]",
-    philosophy: "[Add Vimla's leadership philosophy or a short quote about how they approach technology and clients.]",
+    // EDITABLE: add Vimla's introduction and leadership philosophy. Empty fields are hidden on the site.
+    intro: "",
+    philosophy: "",
   },
 ];
 
-export const foundersMessage =
-  "[Add a personal message from the founders to visitors and future clients here. For example: why you started Nexora Infotech, what clients can expect when working with you, and your commitment to their success.]";
+// EDITABLE: a personal message from the founders (why you started Nexora, what
+// clients can expect). The section is hidden on the site while this is empty.
+export const foundersMessage = "";

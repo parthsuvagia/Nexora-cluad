@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -6,10 +7,10 @@ import { getService, services } from "@/content/services";
 import { CtaSection } from "@/components/site/cta-section";
 import { InquiryForm } from "@/components/site/inquiry-form";
 import { CheckList, PageHero } from "@/components/site/sections";
-import { ServiceIllustration } from "@/components/site/service-illustration";
+import { serviceShot, shots } from "@/content/media";
 import { ButtonLink } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
-import { Reveal, Stagger, StaggerItem } from "@/components/ui/motion";
+import { ImageReveal, Parallax, Reveal, Stagger, StaggerItem } from "@/components/ui/motion";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { getSiteSettings } from "@/lib/settings";
 
@@ -39,34 +40,47 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
   const idx = services.findIndex((x) => x.slug === s.slug);
   const next = services[(idx + 1) % services.length];
 
+  const shot = shots[serviceShot[s.slug]];
+
   return (
     <>
       <PageHero eyebrow={s.name} title={s.headline} description={settings.serviceSummaries[s.slug] || s.short}>
-        <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+        <div className="flex flex-col gap-3 sm:flex-row">
           <ButtonLink href="#inquiry" size="lg" arrow>
             {s.cta}
           </ButtonLink>
           <ButtonLink href="/contact" size="lg" variant="secondary">
-            Get a Free Consultation
+            Free consultation
           </ButtonLink>
         </div>
       </PageHero>
 
-      <section className="pb-20" aria-labelledby="overview-title">
-        <div className="container-x grid items-center gap-12 lg:grid-cols-2">
-          <Reveal>
-            <ServiceIllustration service={s} />
-          </Reveal>
-          <div>
-            <SectionHeading align="left" eyebrow="Overview" title={<span id="overview-title">What we deliver</span>} />
-            <Reveal delay={0.1}>
-              <p className="mt-5 leading-relaxed text-muted">{s.description}</p>
+      <section className="container-x" aria-hidden>
+        <ImageReveal className="rounded-[1.25rem] bg-sky-light">
+          <div className="px-4 pt-4 sm:px-14 sm:pt-14">
+            <Parallax offset={30}>
+              <div className="frame rounded-b-none">
+                <Image src={shot.src} alt="" width={shot.w} height={shot.h} priority sizes="(min-width: 1280px) 1100px, 92vw" className="h-auto w-full" />
+              </div>
+            </Parallax>
+          </div>
+        </ImageReveal>
+      </section>
+
+      <section className="section" aria-labelledby="overview-title">
+        <div className="container-x grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <SectionHeading id="overview-title" title="What we deliver" />
+          </div>
+          <div className="lg:col-span-7">
+            <Reveal>
+              <p className="t-lead">{s.description}</p>
             </Reveal>
-            <Reveal delay={0.15}>
-              <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
+            <Reveal delay={0.1}>
+              <ul className="mt-10 grid gap-x-8 border-t border-slate-200 sm:grid-cols-2">
                 {s.offerings.map((o) => (
-                  <li key={o} className="flex items-center gap-2.5 rounded-xl border border-line bg-white px-4 py-3 text-sm font-medium">
-                    <Icon name={s.icon} className="size-4 text-secondary" />
+                  <li key={o} className="flex items-center gap-3 border-b border-slate-200 py-4 font-medium text-ink">
+                    <Icon name={s.icon} className="size-4 text-accent" />
                     {o}
                   </li>
                 ))}
@@ -78,15 +92,12 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
 
       <section className="section bg-white" aria-labelledby="features-title">
         <div className="container-x">
-          <SectionHeading eyebrow="Key Features" title={<span id="features-title">Everything you need, built in</span>} />
-          <Stagger className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {s.features.map((f, i) => (
-              <StaggerItem key={f.title}>
-                <div className="group card h-full p-7 transition hover:-translate-y-1 hover:shadow-lift">
-                  <span className="font-display text-sm font-bold text-secondary">{String(i + 1).padStart(2, "0")}</span>
-                  <h3 className="mt-3 text-lg font-bold">{f.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{f.text}</p>
-                </div>
+          <SectionHeading id="features-title" title="Everything you need, built in" />
+          <Stagger className="mt-16 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+            {s.features.map((f) => (
+              <StaggerItem key={f.title} className="border-t border-slate-200 py-8">
+                <h3 className="font-display text-xl font-bold tracking-[-0.02em]">{f.title}</h3>
+                <p className="mt-3 leading-relaxed text-muted">{f.text}</p>
               </StaggerItem>
             ))}
           </Stagger>
@@ -94,46 +105,38 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       </section>
 
       <section className="section" aria-labelledby="benefits-title">
-        <div className="container-x grid gap-12 lg:grid-cols-2">
+        <div className="container-x grid gap-16 lg:grid-cols-2">
           <div>
-            <SectionHeading align="left" eyebrow="Business Benefits" title={<span id="benefits-title">Why it matters for your business</span>} />
+            <SectionHeading id="benefits-title" title="Why it matters for your business" />
             <Reveal delay={0.1}>
-              <CheckList className="mt-8" items={s.benefits} />
+              <CheckList className="mt-10" items={s.benefits} />
             </Reveal>
           </div>
           <div>
-            <SectionHeading align="left" eyebrow="Technology Stack" title="Built with modern technology" />
-            <Stagger className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
-              {s.stack.map((t) => (
-                <StaggerItem key={t}>
-                  <div className="card px-4 py-5 text-center text-sm font-semibold text-ink transition hover:-translate-y-1 hover:border-sky-200">{t}</div>
-                </StaggerItem>
-              ))}
-            </Stagger>
+            <SectionHeading title="Built with modern technology" />
+            <Reveal delay={0.1}>
+              <ul className="mt-10 flex flex-wrap gap-2.5">
+                {s.stack.map((t) => (
+                  <li key={t} className="rounded-full border border-slate-300/80 bg-white px-4 py-2 text-sm font-medium text-ink">
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
           </div>
         </div>
       </section>
 
       <section id="inquiry" className="section scroll-mt-24 bg-white" aria-labelledby="inquiry-title">
-        <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:items-center">
+        <div className="container-x grid gap-14 lg:grid-cols-[1fr_1.15fr]">
           <div>
-            <Reveal>
-              <span className="eyebrow">Start your project</span>
-            </Reveal>
-            <Reveal delay={0.05}>
-              <h2 id="inquiry-title" className="mt-5 text-3xl font-bold sm:text-4xl">
-                Let&apos;s plan your {s.name.toLowerCase()} project
-              </h2>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <p className="mt-4 leading-relaxed text-muted">Share a few details and our team will get back to you with next steps and a free consultation.</p>
-            </Reveal>
+            <SectionHeading id="inquiry-title" title={`Let's plan your ${s.name.toLowerCase()} project`} description="Share a few details and our team will get back to you with next steps and a free consultation." />
             <Reveal delay={0.15}>
-              <div className="mt-8 flex flex-wrap gap-4 text-sm">
-                <Link href="/services" className="inline-flex items-center gap-2 font-semibold text-muted hover:text-accent">
+              <div className="mt-10 flex flex-wrap gap-6 text-sm">
+                <Link href="/services" className="inline-flex items-center gap-2 font-semibold text-muted hover:text-ink">
                   <ArrowLeft className="size-4" aria-hidden /> All services
                 </Link>
-                <Link href={`/services/${next.slug}`} className="inline-flex items-center gap-2 font-semibold text-accent">
+                <Link href={`/services/${next.slug}`} className="inline-flex items-center gap-2 font-semibold text-accent hover:text-ink">
                   Next: {next.name} <ArrowRight className="size-4" aria-hidden />
                 </Link>
               </div>
@@ -145,9 +148,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         </div>
       </section>
 
-      <div className="pt-20 sm:pt-28">
-        <CtaSection phoneHref={settings.phoneHref} />
-      </div>
+      <CtaSection phoneHref={settings.phoneHref} />
     </>
   );
 }

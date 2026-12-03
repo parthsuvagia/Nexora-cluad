@@ -6,24 +6,17 @@ import { cn } from "@/lib/utils";
 type Variant = "primary" | "secondary" | "ghost" | "white";
 
 const base =
-  "group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full font-semibold transition-all duration-300 disabled:pointer-events-none disabled:opacity-60 active:scale-[0.98]";
-const sizes = { md: "h-12 px-6 text-sm", lg: "h-14 px-8 text-base", sm: "h-10 px-4 text-sm" };
+  "group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full font-semibold tracking-[-0.01em] transition-[background-color,color,border-color,transform,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] disabled:pointer-events-none disabled:opacity-60 active:scale-[0.98]";
+const sizes = { md: "h-12 px-6 text-sm", lg: "h-14 px-7 text-[0.95rem]", sm: "h-10 px-4 text-sm" };
 const variants: Record<Variant, string> = {
-  primary:
-    "bg-gradient-to-r from-accent via-secondary to-primary bg-[length:200%_auto] text-white shadow-glow hover:bg-right hover:shadow-[0_16px_44px_-12px_rgba(14,165,233,0.75)] hover:-translate-y-0.5",
-  secondary:
-    "border border-sky-200 bg-white text-ink shadow-soft hover:border-secondary hover:text-accent hover:-translate-y-0.5",
-  ghost: "text-accent hover:bg-sky-light",
-  white: "bg-white text-accent shadow-lift hover:-translate-y-0.5",
+  primary: "bg-accent text-white shadow-[0_10px_30px_-12px_rgba(2,132,199,0.7)] hover:bg-ink hover:shadow-[0_14px_34px_-14px_rgba(15,23,42,0.6)]",
+  secondary: "border border-slate-300/80 bg-white text-ink hover:border-ink",
+  ghost: "text-accent hover:text-ink",
+  white: "bg-white text-ink hover:bg-ink hover:text-white",
 };
 
 function Shine() {
-  return (
-    <span
-      aria-hidden
-      className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-white/30 opacity-0 transition-all duration-700 group-hover:left-[120%] group-hover:opacity-100"
-    />
-  );
+  return null;
 }
 
 export function ButtonLink({

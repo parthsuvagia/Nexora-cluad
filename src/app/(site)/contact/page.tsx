@@ -27,24 +27,23 @@ export default async function ContactPage() {
 
   return (
     <>
-      <PageHero eyebrow="Contact" title="Let's Build Your Next Big Idea." description="Tell us about your project and get a free consultation. Our team will get back to you shortly." />
+      <PageHero eyebrow="Contact" title="Let's build your next big idea." description="Tell us about your project and get a free consultation. Our team will get back to you shortly." />
 
-      <section className="pb-16" aria-label="Contact options">
+      <section className="pb-20" aria-label="Contact options">
         <div className="container-x">
-          <Stagger className="grid gap-5 md:grid-cols-3">
-            {cards.map(({ icon: I, title, value, href, cta }) => (
-              <StaggerItem key={title}>
+          <Stagger className="grid border-y border-slate-200 md:grid-cols-3">
+            {cards.map(({ icon: I, title, value, href, cta }, i) => (
+              <StaggerItem key={title} className={i > 0 ? "border-t border-slate-200 md:border-l md:border-t-0 md:pl-8" : "md:pr-8"}>
                 <a
                   href={href}
                   {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className="group card flex h-full flex-col p-7 transition hover:-translate-y-1 hover:border-sky-200 hover:shadow-lift"
+                  className="group flex h-full flex-col py-8"
                 >
-                  <span className="grid size-12 place-items-center rounded-xl bg-gradient-to-br from-primary to-accent text-white shadow-glow transition group-hover:scale-110">
-                    <I className="size-5" aria-hidden />
+                  <span className="flex items-center gap-2 text-sm font-semibold text-accent">
+                    <I className="size-4" aria-hidden /> {title}
                   </span>
-                  <h2 className="mt-5 text-lg font-bold">{title}</h2>
-                  <p className="mt-1 break-all text-muted">{value}</p>
-                  <span className="mt-4 text-sm font-semibold text-accent">{cta} →</span>
+                  <p className="mt-4 break-all font-display text-xl font-bold tracking-[-0.02em] text-ink transition-colors group-hover:text-accent sm:text-2xl">{value}</p>
+                  <span className="link-underline mt-4 self-start text-sm font-medium text-muted">{cta}</span>
                 </a>
               </StaggerItem>
             ))}
@@ -52,7 +51,7 @@ export default async function ContactPage() {
         </div>
       </section>
 
-      <section className="pb-20" aria-label="Inquiry form and office">
+      <section className="pb-28" aria-label="Inquiry form and office">
         <div className="container-x grid gap-8 lg:grid-cols-[1.25fr_1fr]">
           <Reveal>
             <InquiryForm title="Send us an inquiry" subtitle="Fields marked * are required. All inquiries go straight to our team." />
