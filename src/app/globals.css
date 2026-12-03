@@ -1,26 +1,121 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ------------------------------------------------------------------
+   Nexora Infotech design system
+   Light theme only. Sky blue + white.
+------------------------------------------------------------------- */
+@theme {
+  --color-primary: #38bdf8;
+  --color-secondary: #0ea5e9;
+  --color-sky-light: #e0f2fe;
+  --color-surface: #f8fcff;
+  --color-ink: #0f172a;
+  --color-muted: #64748b;
+  --color-accent: #0284c7;
+  --color-line: #e2eef7;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --radius-card: 1.5rem;
+
+  --shadow-soft: 0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px -8px rgb(14 165 233 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(15 23 42 / 0.04), 0 24px 48px -16px rgb(14 165 233 / 0.28);
+  --shadow-glow: 0 10px 40px -10px rgb(56 189 248 / 0.65);
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-float-slow: float 11s ease-in-out infinite;
+  --animate-gradient: gradient-pan 12s ease infinite;
+  --animate-spin-slow: spin 24s linear infinite;
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-pulse-ring: pulse-ring 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, -14px, 0); }
+  }
+  @keyframes gradient-pan {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes pulse-ring {
+    0% { transform: scale(0.9); opacity: 0.7; }
+    100% { transform: scale(1.7); opacity: 0; }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    color-scheme: light;
+  }
+  body {
+    @apply bg-surface text-ink font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4, h5 {
+    @apply font-display tracking-tight text-ink;
+  }
+  ::selection {
+    background: #bae6fd;
+    color: #0f172a;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+  .section {
+    @apply py-20 sm:py-28;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-sky-200/80 bg-white/70 px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-accent backdrop-blur sm:text-xs sm:tracking-[0.14em];
+  }
+  .text-gradient {
+    @apply bg-gradient-to-r from-accent via-secondary to-primary bg-clip-text text-transparent;
+    background-size: 200% auto;
+  }
+  .glass {
+    @apply border border-white/70 bg-white/60 backdrop-blur-xl;
+    box-shadow: var(--shadow-soft);
+  }
+  .card {
+    @apply rounded-[var(--radius-card)] border border-line bg-white;
+    box-shadow: var(--shadow-soft);
+  }
+  .input {
+    @apply w-full rounded-xl border border-line bg-white px-4 py-3 text-sm text-ink placeholder:text-slate-400 transition outline-none focus:border-secondary focus:ring-4 focus:ring-sky-100;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-ink;
+  }
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, rgb(14 165 233 / 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(14 165 233 / 0.07) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+  .noise-mask {
+    mask-image: radial-gradient(ellipse at center, black 40%, transparent 75%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
 }
