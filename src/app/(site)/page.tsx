@@ -1,93 +1,138 @@
 import type { Metadata } from "next";
+import { Check } from "lucide-react";
 import { CtaSection } from "@/components/site/cta-section";
 import { FaqAccordion } from "@/components/site/faq-accordion";
 import { HeroStage } from "@/components/site/hero-stage";
-import { InquiryForm } from "@/components/site/inquiry-form";
-import { ProcessSection, StatsSection, TechMarquee, Testimonials, WhyChooseSection, WorkShowcase } from "@/components/site/sections";
-import { ServicesList } from "@/components/site/services-list";
+import { HeroBackdrop, ProcessSection, Testimonials, TrustStrip, WhyChooseSection, WorkShowcase } from "@/components/site/sections";
+import { ServicesGrid } from "@/components/site/services-grid";
+import { TechStack } from "@/components/site/tech-stack";
+import { WhyTimeline } from "@/components/site/why-timeline";
 import { ButtonLink } from "@/components/ui/button";
-import { LineReveal, MountReveal, Reveal, ScrollText } from "@/components/ui/motion";
+import { Reveal } from "@/components/ui/motion";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { getSiteSettings } from "@/lib/settings";
 
 export const metadata: Metadata = {
   title: { absolute: "Nexora Infotech | Website, Software & CRM Development Company in Surat" },
   description:
-    "We transform ambitious ideas into powerful websites, intelligent software and scalable digital experiences. 4+ years, 192+ websites and 32+ custom solutions delivered.",
+    "Your imagination. Our development. Nexora Infotech builds websites, custom software, CRM systems and web applications for growing businesses, from Surat to the world.",
   alternates: { canonical: "/" },
 };
+
+/** CSS-only staggered word reveal so the LCP heading paints without waiting for hydration. */
+function HeroWords({ text, start = 0, className }: { text: string; start?: number; className?: string }) {
+  return (
+    <>
+      {text.split(" ").map((w, i) => (
+        <span key={i} className="inline-block overflow-hidden pb-[0.1em] align-bottom" aria-hidden>
+          <span className={`word-in ${className ?? ""}`} style={{ animationDelay: `${0.05 + (start + i) * 0.08}s` }}>
+            {w}&nbsp;
+          </span>
+        </span>
+      ))}
+    </>
+  );
+}
+
+const heroPoints = ["Custom-built, no templates", "Mobile-first and SEO-ready", "Support after launch"];
 
 export default async function HomePage() {
   const settings = await getSiteSettings();
 
   return (
     <>
-      {/* HERO */}
-      <section className="relative pt-32 sm:pt-36" aria-labelledby="hero-title">
-        <div className="container-x">
-          <h1 id="hero-title" className="t-hero max-w-[21ch]">
-            <LineReveal text="Building digital solutions that move your business forward." trigger="mount" delay={0.05} stagger={0.06} />
-          </h1>
-          <div className="mt-10 grid gap-8 sm:mt-14 lg:grid-cols-[1fr_auto] lg:items-end">
-            <MountReveal delay={0.5}>
-              <p className="t-lead max-w-xl">
-                We transform ambitious ideas into powerful websites, intelligent software and scalable digital experiences for growing businesses.
-              </p>
-            </MountReveal>
-            <MountReveal delay={0.62}>
-              <div className="flex flex-col gap-3 sm:flex-row">
-                <ButtonLink href="/contact" size="lg" arrow>
-                  Start your project
-                </ButtonLink>
-                <ButtonLink href="/services" size="lg" variant="secondary">
-                  Explore our services
-                </ButtonLink>
-              </div>
-            </MountReveal>
+      {/* A. HERO */}
+      <section className="relative overflow-hidden pb-16 pt-28 sm:pb-24 sm:pt-36 lg:pb-28" aria-labelledby="hero-title">
+        <HeroBackdrop />
+        <div className="container-x grid items-center gap-14 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10">
+          <div className="max-w-2xl">
+            <span className="eyebrow rise-in" style={{ animationDelay: "0s" }}>
+              <span className="eyebrow-dot">
+                <span className="absolute inset-0 animate-pulse-ring rounded-full bg-primary" />
+              </span>
+              Software development company<span className="hidden sm:inline"> · Surat, India</span>
+            </span>
+            <h1 id="hero-title" className="t-hero mt-6" aria-label="Your Imagination. Our Development.">
+              <HeroWords text="Your Imagination." />
+              <br className="hidden sm:block" />
+              <HeroWords text="Our Development." start={2} className="text-gradient" />
+            </h1>
+            <p className="t-lead rise-in mt-6 max-w-xl" style={{ animationDelay: "0.4s" }}>
+              We transform ambitious ideas into powerful websites, intelligent software and scalable digital experiences for growing businesses.
+            </p>
+            <div className="rise-in mt-9 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: "0.5s" }}>
+              <ButtonLink href="/contact" size="lg" arrow>
+                Start Your Project
+              </ButtonLink>
+              <ButtonLink href="#services" size="lg" variant="secondary">
+                Explore Our Services
+              </ButtonLink>
+            </div>
+            <ul className="rise-in mt-9 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-ink/80" style={{ animationDelay: "0.6s" }}>
+              {heroPoints.map((p) => (
+                <li key={p} className="flex items-center gap-2">
+                  <span className="grid size-5 place-items-center rounded-full bg-sky-light text-accent">
+                    <Check className="size-3" strokeWidth={3.5} aria-hidden />
+                  </span>
+                  {p}
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
-        <div className="container-x mt-16 pb-24 sm:mt-20 sm:pb-40">
           <HeroStage />
         </div>
       </section>
 
-      <StatsSection className="pt-6 sm:pt-10" />
+      {/* B. TRUST & CAPABILITIES */}
+      <TrustStrip />
 
-      {/* STATEMENT */}
-      <section className="section" aria-label="About Nexora Infotech">
+      {/* C. SERVICES */}
+      <section id="services" className="section scroll-mt-20" aria-labelledby="services-title">
         <div className="container-x">
-          <ScrollText
-            className="max-w-5xl font-display text-[clamp(1.75rem,3.6vw,3.1rem)] font-semibold leading-[1.18] tracking-[-0.03em] text-ink"
-            text="Nexora Infotech is a Surat-based team of designers and engineers. We build the websites, software and CRM systems that growing businesses run on, and we stay on after launch to keep them improving."
-          />
-          <Reveal className="mt-12">
-            <ButtonLink href="/about" variant="secondary" arrow>
-              About Nexora
-            </ButtonLink>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* SERVICES */}
-      <section className="section pt-0" aria-labelledby="services-title">
-        <div className="container-x">
-          <div className="mb-14 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-            <SectionHeading id="services-title" title="What we build" description="From your first website to software your whole team runs on, designed and engineered around how your business works." />
+          <div className="mb-12 flex flex-col justify-between gap-8 lg:mb-14 lg:flex-row lg:items-end">
+            <SectionHeading
+              eyebrow="What we build"
+              id="services-title"
+              title="Digital products engineered around your business"
+              description="From your first website to software your whole team runs on. Five focused services, one team accountable for all of it."
+            />
             <Reveal>
               <ButtonLink href="/services" variant="secondary" arrow>
                 All services
               </ButtonLink>
             </Reveal>
           </div>
-          <ServicesList summaries={settings.serviceSummaries} />
+          <ServicesGrid summaries={settings.serviceSummaries} />
         </div>
       </section>
 
-      {/* WORK */}
-      <section className="section bg-white" aria-labelledby="projects-title">
+      {/* D. WHY CHOOSE NEXORA: curved timeline */}
+      <section className="section relative overflow-hidden bg-white" aria-labelledby="why-nexora-title">
+        <div aria-hidden className="pointer-events-none absolute left-1/2 top-0 h-[28rem] w-[60rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(234,247,252,1),transparent)]" />
+        <div className="container-x relative">
+          <SectionHeading
+            align="center"
+            eyebrow="Why choose Nexora"
+            id="why-nexora-title"
+            title="How we turn your idea into a product that works"
+            description="Five commitments that shape every website, CRM and software project we take on."
+          />
+          <div className="mt-14 sm:mt-20">
+            <WhyTimeline />
+          </div>
+        </div>
+      </section>
+
+      {/* E. PORTFOLIO */}
+      <section className="section" aria-labelledby="projects-title">
         <div className="container-x">
-          <div className="mb-20 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-            <SectionHeading id="projects-title" title="Products we design and engineer" description="Concept builds that show the kind of software we deliver: fast, clear interfaces backed by solid engineering." />
+          <div className="mb-12 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+            <SectionHeading
+              eyebrow="Featured work"
+              id="projects-title"
+              title="Products we design and engineer"
+              description="Concept builds that show the kind of software we deliver. Each is clearly labelled as a concept: these are Nexora designs, not client projects."
+            />
             <Reveal>
               <ButtonLink href="/portfolio" variant="secondary" arrow>
                 View portfolio
@@ -98,34 +143,48 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* F. PROCESS */}
       <ProcessSection />
 
-      <section className="overflow-hidden border-y border-slate-200 bg-surface py-10" aria-label="Technologies">
-        <TechMarquee />
-      </section>
-
-      <WhyChooseSection />
-
-      <Testimonials items={settings.testimonials} />
-
-      {/* FAQ + FORM */}
-      <section className="section bg-white" aria-labelledby="home-faq-title">
-        <div className="container-x grid gap-16 lg:grid-cols-2">
-          <div>
-            <SectionHeading id="home-faq-title" title="Questions, answered" description="What clients usually ask before starting a project with us." />
-            <FaqAccordion className="mt-12" items={settings.faqs.slice(0, 5)} />
-            <Reveal className="mt-8">
-              <ButtonLink href="/faq" variant="secondary" arrow>
-                See all FAQs
-              </ButtonLink>
-            </Reveal>
+      {/* G. TECHNOLOGIES */}
+      <section className="section" aria-labelledby="tech-title">
+        <div className="container-x">
+          <SectionHeading align="center" eyebrow="Technologies & tools" id="tech-title" title="A modern, proven technology stack" description="We choose the right tools for each product, not the trendiest ones." />
+          <div className="mt-10">
+            <TechStack />
           </div>
-          <Reveal>
-            <InquiryForm title="Get a free consultation" subtitle="Tell us about your project. No commitment required." />
-          </Reveal>
         </div>
       </section>
 
+      {/* H. WHY BUSINESSES WORK WITH US */}
+      <div className="bg-white">
+        <WhyChooseSection />
+      </div>
+
+      {/* I. TESTIMONIALS (renders only when real testimonials exist) */}
+      <Testimonials items={settings.testimonials} />
+
+      {/* J. FAQ */}
+      <section className="section" aria-labelledby="home-faq-title">
+        <div className="container-x grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <div className="lg:sticky lg:top-32 lg:self-start">
+            <SectionHeading eyebrow="FAQ" id="home-faq-title" title="Questions, answered" description="What clients usually ask before starting a project with us." />
+            <Reveal delay={0.1}>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <ButtonLink href="/faq" variant="secondary" arrow>
+                  See all FAQs
+                </ButtonLink>
+                <ButtonLink href="/contact" variant="ghost">
+                  Ask us directly
+                </ButtonLink>
+              </div>
+            </Reveal>
+          </div>
+          <FaqAccordion items={settings.faqs.slice(0, 6)} />
+        </div>
+      </section>
+
+      {/* K. FINAL CTA */}
       <CtaSection phoneHref={settings.phoneHref} />
     </>
   );

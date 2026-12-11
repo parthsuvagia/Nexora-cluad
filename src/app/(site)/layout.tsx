@@ -20,7 +20,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         "@id": `${SITE_URL}/#organization`,
         name: settings.companyName,
         url: SITE_URL,
-        logo: `${SITE_URL}/icon.svg`,
+        logo: `${SITE_URL}/brand/logo.svg`,
         description: settings.companyDescription,
         email: settings.email,
         telephone: settings.phoneHref,
@@ -61,7 +61,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         Skip to content
       </a>
       <Splash />
-      <Navbar phone={settings.phone} phoneHref={settings.phoneHref} />
+      <Navbar phone={settings.phone} phoneHref={settings.phoneHref} email={settings.email} />
       <main id="main" className="min-h-screen overflow-x-clip">{children}</main>
       <Footer settings={settings} />
       <WhatsAppButton number={settings.whatsappNumber} message={settings.whatsappMessage} />

@@ -115,29 +115,51 @@ export const budgetOptions = [
   "Not sure yet",
 ];
 
-export const whyChoose = [
-  { icon: "Users", title: "Experienced Development Team", text: "A focused team of designers and developers with 4+ years of hands-on experience delivering digital products." },
-  { icon: "Puzzle", title: "Customized Solutions", text: "No one-size-fits-all templates. Every solution is shaped around your workflows, customers and goals." },
-  { icon: "Cpu", title: "Modern Technology Stack", text: "We build with proven, modern frameworks that keep your product fast, secure and easy to evolve." },
-  { icon: "Layers", title: "Scalable Architecture", text: "Clean, modular architecture that grows with your business, from first launch to thousands of users." },
-  { icon: "CalendarCheck", title: "On-Time Delivery", text: "Clear milestones, transparent communication and a delivery process built around your timelines." },
-  { icon: "Headphones", title: "Dedicated Support", text: "A dedicated point of contact during the project and reliable support long after launch." },
+/** "Why choose Nexora" curved timeline (homepage). */
+export const whyNexora = [
+  { icon: "Puzzle", title: "Tailored Solutions", text: "We create digital solutions based on your actual business requirements." },
+  { icon: "Users", title: "Client-Centric", text: "Your goals and requirements guide our decisions throughout the project." },
+  { icon: "Target", title: "Results-Driven", text: "We focus on building useful digital products that improve business operations." },
+  { icon: "Eye", title: "Transparent Process", text: "Clear communication, project milestones and regular progress updates." },
+  { icon: "Handshake", title: "Long-Term Partnership", text: "We support, maintain and improve your solutions after launch." },
 ] as const;
 
+/** "Why businesses work with us" feature cards. */
+export const whyChoose = [
+  { icon: "Puzzle", title: "Custom-built solutions", text: "No templates squeezed to fit. Every product is shaped around your workflows, customers and goals." },
+  { icon: "Cpu", title: "Modern technology", text: "Proven, modern frameworks that keep your product fast, secure and easy to evolve." },
+  { icon: "Layers", title: "Scalable architecture", text: "Clean, modular foundations that grow with you, from first launch to many more users." },
+  { icon: "MessageSquare", title: "Responsive communication", text: "A dedicated point of contact, quick replies and regular updates you never have to chase." },
+  { icon: "ShieldCheck", title: "Quality assurance", text: "Every feature is tested across devices, browsers and real scenarios before it goes live." },
+  { icon: "Headphones", title: "Long-term support", text: "Maintenance, improvements and new features long after launch day." },
+] as const;
+
+/** Capabilities shown in the trust strip under the hero. */
+export const capabilities = [
+  "Business Websites", "E-commerce Stores", "Custom CRM", "SaaS Platforms", "Admin Panels",
+  "Customer Portals", "Billing & Inventory", "WhatsApp Integration", "API Integrations", "Workflow Automation", "AI Assistants",
+];
+
 export const processSteps = [
-  { title: "Understand Your Requirements", text: "We listen first. We map your goals, users, challenges and success criteria." },
-  { title: "Strategy & Planning", text: "We define scope, features, architecture and a realistic roadmap with milestones." },
-  { title: "UI/UX Design", text: "We design intuitive, beautiful interfaces and validate the experience with you." },
-  { title: "Development", text: "Our developers build your product with clean code and regular progress updates." },
-  { title: "Testing & Quality Assurance", text: "Every feature is tested across devices and scenarios before it reaches your users." },
-  { title: "Deployment & Support", text: "We launch smoothly and stay with you for maintenance, improvements and growth." },
+  { icon: "Search", title: "Understand Your Requirements", text: "We listen first. We map your goals, users, challenges and success criteria." },
+  { icon: "Map", title: "Strategy & Planning", text: "We define scope, features, architecture and a realistic roadmap with milestones." },
+  { icon: "PenTool", title: "UI/UX Design", text: "We design intuitive, beautiful interfaces and validate the experience with you." },
+  { icon: "Code2", title: "Development", text: "Our developers build your product with clean code and regular progress updates." },
+  { icon: "ShieldCheck", title: "Testing & Quality Assurance", text: "Every feature is tested across devices and scenarios before it reaches your users." },
+  { icon: "Rocket", title: "Deployment & Support", text: "We launch smoothly and stay with you for maintenance, improvements and growth." },
 ];
 
 // EDITABLE: adjust to the technologies your team actually works with.
-export const techStack = [
-  "Next.js", "React", "TypeScript", "Node.js", "Tailwind CSS", "PostgreSQL",
-  "Supabase", "REST APIs", "Vercel", "Figma", "OpenAI", "WhatsApp API",
-];
+export const techGroups = [
+  { name: "Frontend", icon: "Monitor", items: ["React", "Next.js", "TypeScript", "HTML5", "CSS3", "Tailwind CSS"] },
+  { name: "Backend", icon: "Server", items: ["Node.js", "PHP", "Laravel", "REST APIs"] },
+  { name: "Database", icon: "Database", items: ["PostgreSQL", "MySQL", "Supabase"] },
+  { name: "Mobile", icon: "Smartphone", items: ["Flutter", "React Native"] },
+  { name: "Cloud & Deployment", icon: "Cloud", items: ["Vercel", "AWS", "Cloudflare"] },
+  { name: "AI & Automation", icon: "Sparkles", items: ["OpenAI", "AI Integrations", "WhatsApp API", "Automation Tools"] },
+] as const;
+
+export const techStack = techGroups.flatMap((g) => g.items);
 
 export function whatsappLink(number: string, message?: string) {
   const text = message ? `?text=${encodeURIComponent(message)}` : "";

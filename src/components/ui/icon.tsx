@@ -1,16 +1,18 @@
 import {
-  AppWindow, CalendarCheck, Code2, Cpu, Globe, Handshake, Headphones, Layers, Lightbulb, Puzzle,
-  ShieldCheck, Sparkles, Target, TrendingUp, Users, type LucideProps,
+  AppWindow, CalendarCheck, Cloud, Code2, Cpu, Database, Eye, Globe, Handshake, Headphones, Layers, Lightbulb,
+  Map, MessageSquare, Monitor, PenTool, Puzzle, Rocket, Search, Server, ShieldCheck, Smartphone, Sparkles,
+  Target, TrendingUp, Users, type LucideProps,
 } from "lucide-react";
 
 const icons = {
-  AppWindow, CalendarCheck, Code2, Cpu, Globe, Handshake, Headphones, Layers, Lightbulb, Puzzle,
-  ShieldCheck, Sparkles, Target, TrendingUp, Users,
+  AppWindow, CalendarCheck, Cloud, Code2, Cpu, Database, Eye, Globe, Handshake, Headphones, Layers, Lightbulb,
+  Map, MessageSquare, Monitor, PenTool, Puzzle, Rocket, Search, Server, ShieldCheck, Smartphone, Sparkles,
+  Target, TrendingUp, Users,
 };
 
 export type IconName = keyof typeof icons;
 
-export function Icon({ name, ...props }: { name: IconName } & LucideProps) {
-  const Cmp = icons[name] ?? Sparkles;
+export function Icon({ name, ...props }: { name: IconName | (string & {}) } & LucideProps) {
+  const Cmp = icons[name as IconName] ?? Sparkles;
   return <Cmp aria-hidden {...props} />;
 }

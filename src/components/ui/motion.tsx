@@ -170,9 +170,9 @@ export function LineReveal({
         <span key={i} className="inline-block overflow-hidden pb-[0.08em] align-bottom" aria-hidden>
           <motion.span
             className="lr-w inline-block will-change-transform"
-            initial={{ y: "105%", rotate: 4 }}
-            animate={go ? { y: "0%", rotate: 0 } : undefined}
-            transition={{ duration: 1.1, ease, delay: delay + i * stagger }}
+            initial={{ y: "105%" }}
+            animate={go ? { y: "0%" } : undefined}
+            transition={{ duration: 0.9, ease, delay: delay + i * stagger }}
           >
             {word}
             {i < words.length - 1 ? " " : ""}

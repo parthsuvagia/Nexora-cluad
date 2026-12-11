@@ -1,25 +1,33 @@
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 
-export function LogoMark({ className }: { className?: string }) {
-  // Gradient lives in CSS (not an SVG <defs> id) so multiple instances never clash.
+/**
+ * Official brand assets (supplied by Nexora Infotech):
+ *   /public/brand/logo.svg      primary logo (85.5 × 30 aspect, never stretch)
+ *   /public/brand/n-symbol.webp secondary N symbol on its dark textured tile
+ */
+const LOGO_RATIO = 85.5 / 30;
+
+export function Logo({ className, height = 44, priority = false }: { className?: string; height?: number; priority?: boolean; light?: boolean }) {
   return (
-    <span className={cn("relative inline-grid size-9 shrink-0 place-items-center rounded-[30%] bg-gradient-to-br from-primary to-accent", className)} aria-hidden>
-      <svg viewBox="0 0 40 40" className="size-full">
-        <path d="M12 28V12l16 16V12" fill="none" stroke="#fff" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx="28" cy="12" r="2.6" fill="#E0F2FE" />
-      </svg>
-    </span>
+    <Image
+      src="/brand/logo.svg"
+      alt="Nexora Infotech"
+      width={Math.round(height * LOGO_RATIO)}
+      height={height}
+      priority={priority}
+      unoptimized
+      className={cn("block h-auto max-w-none select-none", className)}
+      style={{ width: Math.round(height * LOGO_RATIO), height }}
+    />
   );
 }
 
-export function Logo({ className, light = false }: { className?: string; light?: boolean }) {
+/** The N symbol, presented on a dark rounded tile so its textured background reads as intentional. */
+export function LogoMark({ className }: { className?: string }) {
   return (
-    <span className={cn("inline-flex items-center gap-2.5", className)}>
-      <LogoMark />
-      <span className="flex flex-col leading-none">
-        <span className={cn("font-display text-[1.15rem] font-extrabold tracking-tight", light ? "text-white" : "text-ink")}>Nexora</span>
-        <span className={cn("text-[0.62rem] font-semibold uppercase tracking-[0.32em]", light ? "text-sky-100" : "text-accent")}>Infotech</span>
-      </span>
+    <span className={cn("relative inline-block size-10 shrink-0 overflow-hidden rounded-[28%] bg-navy shadow-[0_10px_24px_-10px_rgba(16,45,70,0.6)] ring-1 ring-white/10", className)} aria-hidden>
+      <Image src="/brand/n-symbol.webp" alt="" fill sizes="160px" className="object-cover" />
     </span>
   );
 }
