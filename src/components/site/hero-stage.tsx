@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { CheckCircle2, GitBranch, Inbox, MessageCircle } from "lucide-react";
+import { CheckCircle2, GitBranch, Inbox } from "lucide-react";
 import { shots } from "@/content/media";
 import { BrowserFrame } from "@/components/ui/browser-frame";
 
@@ -73,7 +73,7 @@ export function HeroStage() {
         </div>
       </div>
 
-      <div className="rise-in absolute right-[-3%] top-[40%] hidden sm:block" style={{ animationDelay: "1.1s" }}>
+      <div className="rise-in absolute left-[-4%] top-[41%] hidden sm:block" style={{ animationDelay: "1.1s" }}>
         <div className="glass animate-float-x flex items-center gap-2.5 rounded-2xl px-3.5 py-3 [animation-delay:-2s]">
           <CheckCircle2 className="size-5 text-emerald-500" />
           <span className="leading-tight">
@@ -85,14 +85,6 @@ export function HeroStage() {
         </div>
       </div>
 
-      <div className="rise-in absolute bottom-[30%] left-[36%] hidden md:block" style={{ animationDelay: "1.25s" }}>
-        <div className="glass animate-float flex items-center gap-2 rounded-full py-2 pl-2 pr-4 [animation-delay:-6s]">
-          <span className="grid size-7 place-items-center rounded-full bg-[#25D366] text-white">
-            <MessageCircle className="size-3.5" />
-          </span>
-          <span className="text-[12px] font-semibold text-ink">WhatsApp lead synced to CRM</span>
-        </div>
-      </div>
     </div>
   );
 }

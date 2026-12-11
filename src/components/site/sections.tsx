@@ -171,11 +171,11 @@ export function WorkShowcase({ slugs }: { slugs: string[] }) {
   const [lead, ...rest] = items;
   if (!lead) return null;
   return (
-    <div className="grid gap-6 lg:grid-cols-12">
-      <Reveal className="lg:col-span-7">
+    <div className="space-y-6">
+      <Reveal>
         <FeatureProjectCard project={lead} large />
       </Reveal>
-      <div className="grid gap-6 lg:col-span-5">
+      <div className="grid gap-6 md:grid-cols-2">
         {rest.map((p, i) => (
           <Reveal key={p.slug} delay={0.08 * (i + 1)}>
             <FeatureProjectCard project={p} />
@@ -189,21 +189,21 @@ export function WorkShowcase({ slugs }: { slugs: string[] }) {
 function FeatureProjectCard({ project: p, large = false }: { project: Project; large?: boolean }) {
   const href = projectHref(p);
   return (
-    <article className="group card card-hover flex h-full flex-col overflow-hidden">
-      <Link href={href} className={cn("relative block overflow-hidden bg-gradient-to-br from-sky-light to-white p-5 sm:p-7", large && "lg:flex lg:flex-1 lg:items-center lg:p-10")} aria-label={`${p.name}: ${p.url ? "view project" : "discuss a similar project"}`}>
+    <article className={cn("group card card-hover flex h-full flex-col overflow-hidden", large && "lg:grid lg:grid-cols-12")}>
+      <Link href={href} className={cn("relative block overflow-hidden bg-gradient-to-br from-sky-light to-white p-5 sm:p-7", large && "lg:col-span-7 lg:p-10")} aria-label={`${p.name}: ${p.url ? "view project" : "discuss a similar project"}`}>
         <div aria-hidden className="dot-bg absolute inset-0 opacity-60" />
         <div className="relative w-full transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1.5 group-hover:scale-[1.015]">
           <BrowserFrame url={`${p.slug.replace(/-concept$/, "")}.demo`} compact={!large}>
-            <ProjectImage project={p} sizes={large ? "(min-width: 1024px) 55vw, 100vw" : "(min-width: 1024px) 38vw, 100vw"} />
+            <ProjectImage project={p} sizes={large ? "(min-width: 1024px) 680px, 100vw" : "(min-width: 768px) 46vw, 100vw"} />
           </BrowserFrame>
         </div>
         {p.sample && <ConceptBadge className="absolute left-4 top-4" />}
       </Link>
-      <div className={cn("flex flex-col border-t border-line p-6", large ? "sm:p-8" : "flex-1")}>
+      <div className={cn("flex flex-1 flex-col border-t border-line p-6", large && "sm:p-8 lg:col-span-5 lg:justify-center lg:border-l lg:border-t-0 lg:p-10")}>
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">{p.category}</p>
-        <h3 className={cn("mt-2 font-display font-bold tracking-[-0.02em] text-ink", large ? "text-2xl" : "text-xl")}>{p.name}</h3>
+        <h3 className={cn("mt-2 font-display font-bold tracking-[-0.02em] text-ink", large ? "text-2xl lg:text-3xl" : "text-xl")}>{p.name}</h3>
         <p className={cn("mt-2 text-[0.95rem] leading-relaxed", !large && "line-clamp-2")}>{p.description}</p>
-        <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-5">
+        <div className={cn("flex flex-wrap items-center justify-between gap-4 pt-5", large ? "lg:mt-4" : "mt-auto")}>
           <ul className="flex flex-wrap gap-1.5">
             {p.tech.map((t) => (
               <li key={t} className="chip-soft">
