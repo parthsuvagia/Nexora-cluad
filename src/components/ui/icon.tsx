@@ -1,13 +1,13 @@
 import {
-  AppWindow, CalendarCheck, Cloud, Code2, Cpu, Database, Eye, Globe, Handshake, Headphones, Layers, Lightbulb,
-  Map, MessageSquare, Monitor, PenTool, Puzzle, Rocket, Search, Server, ShieldCheck, Smartphone, Sparkles,
-  Target, TrendingUp, Users, type LucideProps,
+  AppWindow, BrainCircuit, CalendarCheck, Cloud, Code2, Cpu, Database, Eye, Globe, Handshake, Headphones, Layers, Lightbulb,
+  Map, MessageSquare, Monitor, Network, PenTool, Puzzle, Rocket, Search, Server, ShieldCheck, Smartphone, Sparkles,
+  Target, TrendingUp, Users, Workflow, type LucideProps,
 } from "lucide-react";
 
 const icons = {
-  AppWindow, CalendarCheck, Cloud, Code2, Cpu, Database, Eye, Globe, Handshake, Headphones, Layers, Lightbulb,
-  Map, MessageSquare, Monitor, PenTool, Puzzle, Rocket, Search, Server, ShieldCheck, Smartphone, Sparkles,
-  Target, TrendingUp, Users,
+  AppWindow, BrainCircuit, CalendarCheck, Cloud, Code2, Cpu, Database, Eye, Globe, Handshake, Headphones, Layers, Lightbulb,
+  Map, MessageSquare, Monitor, Network, PenTool, Puzzle, Rocket, Search, Server, ShieldCheck, Smartphone, Sparkles,
+  Target, TrendingUp, Users, Workflow,
 };
 
 export type IconName = keyof typeof icons;

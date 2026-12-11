@@ -150,16 +150,72 @@ export const processSteps = [
 ];
 
 // EDITABLE: adjust to the technologies your team actually works with.
-export const techGroups = [
-  { name: "Frontend", icon: "Monitor", items: ["React", "Next.js", "TypeScript", "HTML5", "CSS3", "Tailwind CSS"] },
-  { name: "Backend", icon: "Server", items: ["Node.js", "PHP", "Laravel", "REST APIs"] },
-  { name: "Database", icon: "Database", items: ["PostgreSQL", "MySQL", "Supabase"] },
-  { name: "Mobile", icon: "Smartphone", items: ["Flutter", "React Native"] },
-  { name: "Cloud & Deployment", icon: "Cloud", items: ["Vercel", "AWS", "Cloudflare"] },
-  { name: "AI & Automation", icon: "Sparkles", items: ["OpenAI", "AI Integrations", "WhatsApp API", "Automation Tools"] },
-] as const;
+// `logo` points to a locally bundled brand SVG in /public/tech (from Devicon,
+// Simple Icons and Lobe Icons); entries without one use a Lucide `icon`.
+export type Technology = { name: string; logo?: string; icon?: string };
 
-export const techStack = techGroups.flatMap((g) => g.items);
+export const techGroups: { name: string; icon: string; items: Technology[] }[] = [
+  {
+    name: "Frontend",
+    icon: "Monitor",
+    items: [
+      { name: "React", logo: "/tech/react.svg" },
+      { name: "Next.js", logo: "/tech/nextjs.svg" },
+      { name: "TypeScript", logo: "/tech/typescript.svg" },
+      { name: "HTML5", logo: "/tech/html5.svg" },
+      { name: "CSS3", logo: "/tech/css3.svg" },
+      { name: "Tailwind CSS", logo: "/tech/tailwindcss.svg" },
+    ],
+  },
+  {
+    name: "Backend",
+    icon: "Server",
+    items: [
+      { name: "Node.js", logo: "/tech/nodejs.svg" },
+      { name: "PHP", logo: "/tech/php.svg" },
+      { name: "Laravel", logo: "/tech/laravel.svg" },
+      { name: "REST APIs", icon: "Network" },
+    ],
+  },
+  {
+    name: "Database",
+    icon: "Database",
+    items: [
+      { name: "PostgreSQL", logo: "/tech/postgresql.svg" },
+      { name: "MySQL", logo: "/tech/mysql.svg" },
+      { name: "Supabase", logo: "/tech/supabase.svg" },
+    ],
+  },
+  {
+    name: "Mobile",
+    icon: "Smartphone",
+    items: [
+      { name: "Flutter", logo: "/tech/flutter.svg" },
+      { name: "React Native", logo: "/tech/react.svg" },
+    ],
+  },
+  {
+    name: "Cloud & Deployment",
+    icon: "Cloud",
+    items: [
+      { name: "Vercel", logo: "/tech/vercel.svg" },
+      { name: "AWS", logo: "/tech/aws.svg" },
+      { name: "Cloudflare", logo: "/tech/cloudflare.svg" },
+    ],
+  },
+  {
+    name: "AI & Automation",
+    icon: "Sparkles",
+    items: [
+      { name: "OpenAI", logo: "/tech/openai.svg" },
+      { name: "AI Integrations", icon: "BrainCircuit" },
+      { name: "WhatsApp API", logo: "/tech/whatsapp.svg" },
+      { name: "Automation Tools", icon: "Workflow" },
+    ],
+  },
+];
+
+export const techStack = techGroups.flatMap((g) => g.items.map((t) => t.name));
 
 export function whatsappLink(number: string, message?: string) {
   const text = message ? `?text=${encodeURIComponent(message)}` : "";
