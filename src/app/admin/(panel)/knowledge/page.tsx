@@ -21,6 +21,10 @@ export default async function KnowledgePage({ searchParams }: PageProps<"/admin/
   }
   if (category) query = query.eq("category", category);
   const [{ data: entries }, { count: total }] = await Promise.all([query, db.from("knowledge_entries").select("id", { count: "exact", head: true })]);
+  // An entry is indexed when it has a retrieval chunk; entries saved while indexing failed have none.
+  const ids = (entries ?? []).map((e) => e.id);
+  const { data: chunkRows, error: chunkErr } = ids.length ? await db.from("knowledge_chunks").select("entry_id").in("entry_id", ids) : { data: [], error: null };
+  const indexed = new Set((chunkRows ?? []).map((r) => r.entry_id));
 
   return (
     <Panel>
@@ -45,6 +49,11 @@ export default async function KnowledgePage({ searchParams }: PageProps<"/admin/
           </Link>
         </div>
       </div>
+      {chunkErr && (
+        <p className="border-b border-line bg-red-50 px-4 py-2 text-sm text-red-700">
+          Could not check indexing status: {chunkErr.message}. Run the latest Supabase migration (see deployment guide).
+        </p>
+      )}
       {entries?.length ? (
         <ul className="divide-y divide-line">
           {entries.map((e) => (
@@ -53,13 +62,14 @@ export default async function KnowledgePage({ searchParams }: PageProps<"/admin/
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="rounded-md bg-sky-light px-2 py-0.5 text-[11px] font-semibold text-accent">{e.category}</span>
                   <span className={`font-semibold ${e.enabled ? "text-ink" : "text-slate-400 line-through"}`}>{e.title}</span>
+                  {!chunkErr && !indexed.has(e.id) && <span className="rounded-full bg-red-50 px-2 py-0.5 text-[11px] font-semibold text-red-700">Not indexed</span>}
                 </div>
                 <p className="mt-1 line-clamp-2 text-sm text-muted">{e.answer}</p>
                 <p className="mt-1 text-[11px] text-slate-400">
                   Updated {formatDate(e.updated_at, true)} {e.updated_by && `by ${e.updated_by}`}
                 </p>
               </Link>
-              <EntryRowActions id={e.id} enabled={e.enabled} />
+              <EntryRowActions id={e.id} enabled={e.enabled} needsIndex={!chunkErr && !indexed.has(e.id)} />
             </li>
           ))}
         </ul>

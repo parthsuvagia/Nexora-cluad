@@ -48,27 +48,56 @@ async function maybeEmbed(texts: string[]): Promise<(string | null)[]> {
   return vectors.map(toPgVector);
 }
 
-/** (Re)build the retrieval chunk for a knowledge entry. */
+type ChunkRow = { chunk_index: number; content: string; embedding: string | null };
+
+/**
+ * Turn a Postgres/PostgREST error into a message an admin can act on.
+ * 42501 = missing GRANT (rejected before RLS), PGRST202 = function missing (migration not run).
+ */
+export function explainDbError(err: unknown): string {
+  const e = err as { code?: string; message?: string };
+  const msg = e?.message || String(err);
+  if (e?.code === "42501") {
+    return `${msg}. The database role used by the server has no privilege on this table or function. Run supabase/migrations/20261212000000_data_api_grants_and_reindex.sql in the Supabase SQL editor, and check that SUPABASE_SERVICE_ROLE_KEY on Vercel is the service_role/secret key.`;
+  }
+  if (e?.code === "PGRST202" || /replace_knowledge_chunks/.test(msg) && /schema cache|does not exist/i.test(msg)) {
+    return "The indexing function is missing. Run supabase/migrations/20261212000000_data_api_grants_and_reindex.sql in the Supabase SQL editor, then click Reindex.";
+  }
+  return msg;
+}
+
+/**
+ * Replace all chunks of one entry or one document atomically (single DB transaction).
+ * For documents the same transaction marks the document "ready" with the new chunk count.
+ * `db` must be the service-role client, used only after the caller verified the admin.
+ */
+async function replaceChunks(db: SupabaseClient, parent: { entryId?: string; documentId?: string }, rows: ChunkRow[]): Promise<number> {
+  const { data, error } = await db.rpc("replace_knowledge_chunks", {
+    p_entry_id: parent.entryId ?? null,
+    p_document_id: parent.documentId ?? null,
+    p_chunks: rows,
+  });
+  if (error) throw new Error(explainDbError(error));
+  return Number(data ?? rows.length);
+}
+
+/** (Re)build the retrieval chunk for a knowledge entry. Idempotent: old chunks are replaced. */
 export async function indexEntry(db: SupabaseClient, entry: { id: string; title: string; category: string; question?: string | null; answer: string }) {
   const content = entryToText(entry);
   const [embedding] = await maybeEmbed([content]);
-  await db.from("knowledge_chunks").delete().eq("entry_id", entry.id);
-  const { error } = await db.from("knowledge_chunks").insert({ entry_id: entry.id, chunk_index: 0, content, embedding });
-  if (error) throw error;
+  return replaceChunks(db, { entryId: entry.id }, [{ chunk_index: 0, content, embedding }]);
 }
 
-/** Chunk, embed and store the text of an uploaded document. */
+/** Chunk, embed and store the text of an uploaded document. Idempotent: old chunks are replaced. */
 export async function indexDocument(db: SupabaseClient, documentId: string, filename: string, text: string) {
   const chunks = chunkText(text).map((c) => `Source document: ${filename}\n${c}`);
   if (!chunks.length) throw new Error("No readable text was found in this document.");
   const embeddings = await maybeEmbed(chunks);
-  await db.from("knowledge_chunks").delete().eq("document_id", documentId);
-  const rows = chunks.map((content, i) => ({ document_id: documentId, chunk_index: i, content, embedding: embeddings[i] }));
-  for (let i = 0; i < rows.length; i += 200) {
-    const { error } = await db.from("knowledge_chunks").insert(rows.slice(i, i + 200));
-    if (error) throw error;
-  }
-  return chunks.length;
+  return replaceChunks(
+    db,
+    { documentId },
+    chunks.map((content, i) => ({ chunk_index: i, content, embedding: embeddings[i] })),
+  );
 }
 
 const STOP = new Set("a an and are as at be but by can do does for from have how i in is it me my of on or our please should so that the their them there this to us we what when where which who why will with would you your hi hello hey tell about need want".split(" "));

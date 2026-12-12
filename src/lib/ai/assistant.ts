@@ -102,7 +102,10 @@ export async function runAssistant(db: SupabaseClient, settings: SiteSettings, h
   const detected = detectServices(`${previousUser} ${userMessage}`);
 
   if (!getChatConfig().configured) {
-    const best = knowledge[0];
+    // Knowledge-only mode returns one answer verbatim, so rank by the current question alone
+    // (mixing in the previous question dilutes the keyword match); fall back to the combined search.
+    const own = previousUser ? await retrieveKnowledge(db, userMessage.slice(0, 1500), 6) : knowledge;
+    const best = own[0] ?? knowledge[0];
     const confident = best && ((best.via === "semantic" && best.score >= 0.45) || (best.via === "keyword" && best.score >= 0.05));
     let reply = FALLBACK;
     if (confident) {

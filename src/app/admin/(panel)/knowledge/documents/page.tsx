@@ -37,7 +37,7 @@ export default async function DocumentsPage() {
                 >
                   {d.status}
                 </span>
-                <DocumentActions id={d.id} enabled={d.enabled} />
+                <DocumentActions id={d.id} enabled={d.enabled} canReindex={d.status !== "ready" || d.chunk_count === 0} />
               </li>
             ))}
           </ul>
