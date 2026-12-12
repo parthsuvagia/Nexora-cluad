@@ -3,6 +3,7 @@ import { Check } from "lucide-react";
 import { CtaSection } from "@/components/site/cta-section";
 import { FaqAccordion } from "@/components/site/faq-accordion";
 import { HeroStage } from "@/components/site/hero-stage";
+import { ImpactMetrics } from "@/components/site/impact-metrics";
 import { HeroBackdrop, ProcessSection, Testimonials, TrustStrip, WhyChooseSection, WorkShowcase } from "@/components/site/sections";
 import { ServicesGrid } from "@/components/site/services-grid";
 import { TechStack } from "@/components/site/tech-stack";
@@ -122,6 +123,9 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* IMPACT, MEASURED */}
+      <ImpactMetrics />
 
       {/* E. PORTFOLIO */}
       <section className="section" aria-labelledby="projects-title">

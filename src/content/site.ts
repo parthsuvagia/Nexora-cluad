@@ -134,6 +134,25 @@ export const whyChoose = [
   { icon: "Headphones", title: "Long-term support", text: "Maintenance, improvements and new features long after launch day." },
 ] as const;
 
+/**
+ * "Impact, Measured" metrics, supplied by Nexora Infotech (from the live site
+ * plus the 24-hour resolution figure added 2026-12-12). Keep these accurate.
+ */
+export const featuredMetric = {
+  value: 90,
+  suffix: "%",
+  label: "We solve 90% of customer problems within 24 hours.",
+  supporting: "Fast responses. Practical solutions. Dedicated support.",
+  pillars: ["Fast responses", "Practical solutions", "Dedicated support"],
+};
+
+export const impactMetrics: { icon: string; value: number; suffix: string; label: string; progress?: number }[] = [
+  { icon: "TrendingUp", value: 3, suffix: "×", label: "Avg. inbound leads after launch" },
+  { icon: "Zap", value: 20, suffix: " hrs", label: "Saved per week with automation" },
+  { icon: "Gauge", value: 99, suffix: "%", label: "Lighthouse performance score", progress: 99 },
+  { icon: "Puzzle", value: 100, suffix: "%", label: "Custom-built, zero templates", progress: 100 },
+];
+
 /** Capabilities shown in the trust strip under the hero. */
 export const capabilities = [
   "Business Websites", "E-commerce Stores", "Custom CRM", "SaaS Platforms", "Admin Panels",
