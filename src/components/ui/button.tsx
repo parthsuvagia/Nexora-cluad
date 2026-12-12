@@ -9,14 +9,20 @@ const base =
   "group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full font-semibold tracking-[-0.01em] transition-[background-color,color,border-color,transform,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] disabled:pointer-events-none disabled:opacity-60 active:scale-[0.98]";
 const sizes = { md: "h-12 px-6 text-sm", lg: "h-14 px-7 text-[0.95rem]", sm: "h-10 px-4 text-sm" };
 const variants: Record<Variant, string> = {
-  primary: "bg-accent text-white shadow-[0_10px_30px_-12px_rgba(2,132,199,0.7)] hover:bg-ink hover:shadow-[0_14px_34px_-14px_rgba(15,23,42,0.6)]",
-  secondary: "border border-slate-300/80 bg-white text-ink hover:border-ink",
+  primary: "bg-accent text-white shadow-[0_10px_28px_-12px_rgba(8,127,184,0.75)] hover:-translate-y-0.5 hover:shadow-[0_16px_34px_-14px_rgba(8,127,184,0.8)]",
+  secondary: "border border-line bg-white text-ink shadow-[0_1px_2px_rgba(16,45,70,0.05)] hover:-translate-y-0.5 hover:border-accent/40 hover:text-accent",
   ghost: "text-accent hover:text-ink",
-  white: "bg-white text-ink hover:bg-ink hover:text-white",
+  white: "bg-white text-accent shadow-[0_10px_30px_-12px_rgba(16,45,70,0.4)] hover:-translate-y-0.5 hover:text-navy",
 };
 
+/** Blue-to-cyan sheen that slides in on hover (primary buttons). */
 function Shine() {
-  return null;
+  return (
+    <span
+      aria-hidden
+      className="absolute inset-0 bg-gradient-to-r from-accent via-secondary to-primary opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+    />
+  );
 }
 
 export function ButtonLink({

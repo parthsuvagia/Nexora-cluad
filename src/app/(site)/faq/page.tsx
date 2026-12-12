@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { CtaSection } from "@/components/site/cta-section";
 import { FaqAccordion } from "@/components/site/faq-accordion";
 import { PageHero } from "@/components/site/sections";
+import { ButtonLink } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/motion";
 import { getSiteSettings } from "@/lib/settings";
 
@@ -24,26 +25,44 @@ export default async function FaqPage() {
 
   return (
     <>
-      <PageHero eyebrow="FAQ" title="Frequently asked questions" description="Everything you need to know about working with Nexora Infotech. Can't find your answer? Ask our AI assistant or contact our team.">
-        <nav aria-label="FAQ categories" className="flex max-w-md flex-wrap gap-x-5 gap-y-2 lg:justify-end">
-          {categories.map((c) => (
-            <a key={c} href={`#${slug(c)}`} className="link-underline text-sm font-medium text-slate-600 hover:text-ink">
-              {c}
-            </a>
-          ))}
-        </nav>
-      </PageHero>
+      <PageHero eyebrow="FAQ" title="Frequently asked questions" description="Everything you need to know about working with Nexora Infotech. Can't find your answer? Ask our AI assistant or contact our team." />
 
-      <section className="pb-24" aria-label="Questions">
-        <div className="container-x space-y-20">
-          {categories.map((c) => (
-            <div key={c} id={slug(c)} className="grid scroll-mt-28 gap-6 lg:grid-cols-12">
-              <Reveal className="lg:col-span-4">
-                <h2 className="font-display text-2xl font-bold tracking-[-0.03em] lg:sticky lg:top-32">{c}</h2>
-              </Reveal>
-              <FaqAccordion className="lg:col-span-8" items={settings.faqs.filter((f) => f.category === c)} />
+      <section className="pb-20 sm:pb-28" aria-label="Questions">
+        <div className="container-x grid gap-10 lg:grid-cols-[17rem_1fr] lg:gap-14">
+          <aside className="lg:sticky lg:top-28 lg:self-start">
+            <nav aria-label="FAQ categories" className="fade-x -mx-5 overflow-x-auto px-5 pb-2 lg:mx-0 lg:overflow-visible lg:px-0 lg:[mask-image:none]">
+              <ul className="flex w-max gap-2 lg:w-auto lg:flex-col lg:gap-1">
+                {categories.map((c) => (
+                  <li key={c}>
+                    <a href={`#${slug(c)}`} className="flex items-center justify-between gap-3 whitespace-nowrap rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold text-ink/80 transition hover:border-accent/30 hover:text-accent lg:rounded-xl lg:border-transparent lg:bg-transparent lg:hover:bg-white">
+                      {c}
+                      <span className="rounded-full bg-sky-light px-2 py-0.5 text-xs text-accent">{settings.faqs.filter((f) => f.category === c).length}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <div className="mt-6 hidden rounded-2xl bg-gradient-to-br from-accent to-primary p-6 text-white lg:block">
+              <p className="font-display text-lg font-bold">Still have a question?</p>
+              <p className="mt-2 text-sm text-white/85">Our team usually replies within one business day.</p>
+              <ButtonLink href="/contact" variant="white" size="sm" className="mt-5" arrow>
+                Contact us
+              </ButtonLink>
             </div>
-          ))}
+          </aside>
+          <div className="space-y-14">
+            {categories.map((c) => (
+              <div key={c} id={slug(c)} className="scroll-mt-28">
+                <Reveal>
+                  <h2 className="flex items-center gap-3 font-display text-2xl font-bold tracking-[-0.025em]">
+                    <span className="h-6 w-1 rounded-full bg-gradient-to-b from-accent to-primary" aria-hidden />
+                    {c}
+                  </h2>
+                </Reveal>
+                <FaqAccordion className="mt-6" items={settings.faqs.filter((f) => f.category === c)} defaultOpen={null} />
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight, Clock, Mail, MapPin, Phone } from "lucide-react";
 import { fullAddress, whatsappLink } from "@/content/site";
 import { InquiryForm } from "@/components/site/inquiry-form";
 import { PageHero } from "@/components/site/sections";
@@ -27,23 +27,28 @@ export default async function ContactPage() {
 
   return (
     <>
-      <PageHero eyebrow="Contact" title="Let's build your next big idea." description="Tell us about your project and get a free consultation. Our team will get back to you shortly." />
+      <PageHero eyebrow="Contact" title="Let's build your next big idea" description="Tell us about your project and get a free consultation. Our team will get back to you shortly." />
 
-      <section className="pb-20" aria-label="Contact options">
+      <section className="pb-12" aria-label="Contact options">
         <div className="container-x">
-          <Stagger className="grid border-y border-slate-200 md:grid-cols-3">
+          <Stagger className="grid gap-4 md:grid-cols-3">
             {cards.map(({ icon: I, title, value, href, cta }, i) => (
-              <StaggerItem key={title} className={i > 0 ? "border-t border-slate-200 md:border-l md:border-t-0 md:pl-8" : "md:pr-8"}>
+              <StaggerItem key={title}>
                 <a
                   href={href}
                   {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className="group flex h-full flex-col py-8"
+                  className="group card card-hover flex h-full items-start gap-4 p-6"
                 >
-                  <span className="flex items-center gap-2 text-sm font-semibold text-accent">
-                    <I className="size-4" aria-hidden /> {title}
+                  <span className={i === 2 ? "grid size-12 shrink-0 place-items-center rounded-2xl bg-[#25D366] text-white shadow-[0_10px_24px_-10px_rgba(37,211,102,0.8)]" : "icon-tile"}>
+                    <I className="size-5" aria-hidden />
                   </span>
-                  <p className="mt-4 break-all font-display text-xl font-bold tracking-[-0.02em] text-ink transition-colors group-hover:text-accent sm:text-2xl">{value}</p>
-                  <span className="link-underline mt-4 self-start text-sm font-medium text-muted">{cta}</span>
+                  <span className="min-w-0">
+                    <span className="block text-xs font-semibold uppercase tracking-[0.14em] text-muted">{title}</span>
+                    <span className="mt-1.5 block break-all font-display text-lg font-bold tracking-[-0.02em] text-ink transition-colors group-hover:text-accent">{value}</span>
+                    <span className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-accent">
+                      {cta} <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" aria-hidden />
+                    </span>
+                  </span>
                 </a>
               </StaggerItem>
             ))}
@@ -51,36 +56,42 @@ export default async function ContactPage() {
         </div>
       </section>
 
-      <section className="pb-28" aria-label="Inquiry form and office">
-        <div className="container-x grid gap-8 lg:grid-cols-[1.25fr_1fr]">
+      <section className="pb-20 sm:pb-28" aria-label="Inquiry form and office">
+        <div className="container-x grid gap-6 lg:grid-cols-[1.3fr_1fr]">
           <Reveal>
             <InquiryForm title="Send us an inquiry" subtitle="Fields marked * are required. All inquiries go straight to our team." />
           </Reveal>
           <div className="space-y-6">
             <Reveal delay={0.05}>
               <div className="card p-7">
-                <h2 className="flex items-center gap-2 text-lg font-bold">
-                  <MapPin className="size-5 text-secondary" aria-hidden /> Office address
+                <h2 className="flex items-center gap-3 font-display text-lg font-bold">
+                  <span className="icon-tile-soft size-10 rounded-xl">
+                    <MapPin className="size-4" aria-hidden />
+                  </span>
+                  Office address
                 </h2>
-                <address className="mt-3 not-italic leading-relaxed text-muted">
+                <address className="mt-4 not-italic leading-relaxed">
                   {s.address.line1},<br />
                   {s.address.line2},<br />
                   {s.address.city}, {s.address.state} – {s.address.postalCode}, {s.address.country}.
                 </address>
-                <ButtonLink href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`} variant="secondary" size="sm" className="mt-5">
+                <ButtonLink href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`} variant="secondary" size="sm" className="mt-5" arrow>
                   Get directions
                 </ButtonLink>
               </div>
             </Reveal>
             <Reveal delay={0.1}>
               <div className="card p-7">
-                <h2 className="flex items-center gap-2 text-lg font-bold">
-                  <Clock className="size-5 text-secondary" aria-hidden /> Business hours
+                <h2 className="flex items-center gap-3 font-display text-lg font-bold">
+                  <span className="icon-tile-soft size-10 rounded-xl">
+                    <Clock className="size-4" aria-hidden />
+                  </span>
+                  Business hours
                 </h2>
-                <dl className="mt-4 space-y-2.5 text-sm">
+                <dl className="mt-5 space-y-2.5 text-sm">
                   {s.businessHours.map((h) => (
                     <div key={h.days} className="flex justify-between gap-4 border-b border-line pb-2.5 last:border-0 last:pb-0">
-                      <dt className="text-muted">{h.days}</dt>
+                      <dt>{h.days}</dt>
                       <dd className="font-semibold text-ink">{h.hours}</dd>
                     </div>
                   ))}

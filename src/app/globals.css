@@ -1,43 +1,59 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------
-   Nexora Infotech design system
-   Light theme only. Sky blue + white.
+   Nexora Infotech design system (v3)
+   Light theme. Brand blue #087FB8 → cyan #27BCD0, deep navy accents.
+   Token names are kept from v2 so the admin panel inherits the palette.
 ------------------------------------------------------------------- */
 @theme {
-  --color-primary: #38bdf8;
-  --color-secondary: #0ea5e9;
-  --color-sky-light: #e0f2fe;
-  --color-surface: #f8fcff;
-  --color-ink: #0f172a;
-  --color-muted: #64748b;
-  --color-accent: #0284c7;
-  --color-line: #e2eef7;
+  /* Brand */
+  --color-accent: #087fb8;      /* primary brand blue */
+  --color-accent-600: #066a9a;
+  --color-primary: #27bcd0;     /* accent cyan */
+  --color-secondary: #1597c9;   /* blue/cyan midpoint, focus + icons */
+  --color-navy: #102d46;
+  --color-sky-light: #eaf7fc;   /* soft blue */
+  --color-sky-mist: #f2fafd;
+  --color-surface: #f7fafc;     /* page background */
+  --color-ink: #142e42;         /* headings */
+  --color-muted: #607587;       /* body text */
+  --color-line: #e4edf3;        /* borders */
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-manrope), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
-  --radius-card: 1.5rem;
+  --radius-card: 1.25rem;
 
-  --shadow-soft: 0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px -8px rgb(14 165 233 / 0.12);
-  --shadow-lift: 0 2px 4px rgb(15 23 42 / 0.04), 0 24px 48px -16px rgb(14 165 233 / 0.28);
-  --shadow-glow: 0 10px 40px -10px rgb(56 189 248 / 0.65);
+  --shadow-soft: 0 1px 2px rgb(16 45 70 / 0.04), 0 8px 24px -10px rgb(8 127 184 / 0.14);
+  --shadow-lift: 0 2px 4px rgb(16 45 70 / 0.04), 0 28px 56px -20px rgb(8 127 184 / 0.3);
+  --shadow-glow: 0 12px 36px -12px rgb(8 127 184 / 0.55);
+  --shadow-window: 0 1px 1px rgb(16 45 70 / 0.03), 0 30px 60px -28px rgb(8 127 184 / 0.38), 0 16px 32px -18px rgb(16 45 70 / 0.18);
 
   --animate-float: float 7s ease-in-out infinite;
-  --animate-float-slow: float 11s ease-in-out infinite;
-  --animate-gradient: gradient-pan 12s ease infinite;
-  --animate-spin-slow: spin 24s linear infinite;
-  --animate-marquee: marquee 40s linear infinite;
+  --animate-float-slow: float 10s ease-in-out infinite;
+  --animate-float-x: float-x 9s ease-in-out infinite;
+  --animate-drift: drift 22s ease-in-out infinite;
+  --animate-marquee: marquee 38s linear infinite;
   --animate-pulse-ring: pulse-ring 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  --animate-spin-slow: spin 30s linear infinite;
+  --animate-bob: bob 3.6s ease-in-out infinite;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
   @keyframes float {
     0%, 100% { transform: translate3d(0, 0, 0); }
-    50% { transform: translate3d(0, -14px, 0); }
+    50% { transform: translate3d(0, -12px, 0); }
   }
-  @keyframes gradient-pan {
-    0%, 100% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
+  @keyframes float-x {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(8px, -8px, 0); }
+  }
+  @keyframes drift {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+    50% { transform: translate3d(3%, -4%, 0) scale(1.06); }
+  }
+  @keyframes bob {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, -3px, 0); }
   }
   @keyframes marquee {
     from { transform: translateX(0); }
@@ -51,12 +67,11 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
     color-scheme: light;
   }
   body {
-    @apply bg-surface text-ink font-sans antialiased;
+    @apply bg-surface text-muted font-sans antialiased;
     text-rendering: optimizeLegibility;
   }
   h1, h2, h3, h4, h5 {
@@ -65,9 +80,10 @@
     text-wrap: balance;
   }
   p { text-wrap: pretty; }
+  strong { @apply text-ink; }
   ::selection {
-    background: #bae6fd;
-    color: #0f172a;
+    background: #c9ecf8;
+    color: #102d46;
   }
   :focus-visible {
     outline: 2px solid var(--color-secondary);
@@ -77,87 +93,136 @@
 }
 
 @layer components {
+  /* Layout ------------------------------------------------------- */
   .container-x {
-    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+    @apply mx-auto w-full max-w-[76rem] px-5 sm:px-8;
   }
   .section {
-    @apply py-24 sm:py-32;
+    @apply py-20 sm:py-28 lg:py-32;
   }
-  /* Type scale (Manrope display, Inter text) */
+
+  /* Type scale (Plus Jakarta Sans display, Inter text) ----------- */
   .t-hero {
     @apply font-display font-extrabold text-ink;
-    font-size: clamp(2.75rem, 6.6vw, 6rem);
-    line-height: 0.98;
-    letter-spacing: -0.045em;
+    font-size: clamp(2.35rem, 5.2vw, 3.75rem);
+    line-height: 1.04;
+    letter-spacing: -0.04em;
   }
   .t-h1 {
     @apply font-display font-extrabold text-ink;
-    font-size: clamp(2.6rem, 5.6vw, 5rem);
-    line-height: 1.02;
-    letter-spacing: -0.04em;
-  }
-  .t-h2 {
-    @apply font-display font-bold text-ink;
-    font-size: clamp(2.1rem, 4.2vw, 3.6rem);
+    font-size: clamp(2.2rem, 4.6vw, 3.9rem);
     line-height: 1.06;
     letter-spacing: -0.035em;
   }
+  .t-h2 {
+    @apply font-display font-bold text-ink;
+    font-size: clamp(1.85rem, 3.4vw, 2.9rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
   .t-h3 {
     @apply font-display font-bold text-ink;
-    font-size: clamp(1.4rem, 2vw, 1.75rem);
-    line-height: 1.2;
-    letter-spacing: -0.025em;
+    font-size: clamp(1.2rem, 1.6vw, 1.45rem);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
   }
   .t-lead {
-    @apply text-lg leading-[1.7] text-muted sm:text-xl;
+    @apply text-base leading-[1.75] text-muted sm:text-lg;
+  }
+
+  /* Labels ------------------------------------------------------ */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-accent/15 bg-white px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-accent;
+    box-shadow: 0 1px 2px rgb(16 45 70 / 0.04);
+  }
+  .eyebrow-dot {
+    @apply relative inline-block size-1.5 rounded-full bg-primary;
   }
   .kicker {
-    @apply inline-flex items-center gap-3 text-sm font-semibold text-accent;
+    @apply inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.16em] text-accent;
   }
   .kicker::before {
     content: "";
-    @apply h-px w-8 bg-secondary;
-  }
-  .hairline { @apply border-line; }
-  .frame {
-    @apply overflow-hidden rounded-2xl border border-slate-200/80 bg-white;
-    box-shadow: 0 1px 1px rgb(15 23 42 / 0.03), 0 30px 60px -30px rgb(2 132 199 / 0.35), 0 18px 36px -18px rgb(15 23 42 / 0.18);
-  }
-  .link-underline {
-    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
-    transition: background-size 0.5s var(--ease-out-expo);
-  }
-  .link-underline:hover { background-size: 100% 1px; }
-  .eyebrow {
-    @apply inline-flex items-center gap-2 rounded-full border border-sky-200/80 bg-white/70 px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-accent backdrop-blur sm:text-xs sm:tracking-[0.14em];
+    @apply h-px w-7 bg-gradient-to-r from-accent to-primary;
   }
   .text-gradient {
-    @apply bg-gradient-to-r from-accent via-secondary to-primary bg-clip-text text-transparent;
-    background-size: 200% auto;
+    @apply bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent;
   }
-  .glass {
-    @apply border border-white/70 bg-white/60 backdrop-blur-xl;
-    box-shadow: var(--shadow-soft);
+  .num-gradient {
+    background-image: linear-gradient(180deg, rgb(8 127 184 / 0.38), rgb(39 188 208 / 0.06));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
+  .chip {
+    @apply inline-flex items-center rounded-full border border-line bg-white px-3 py-1 text-xs font-medium text-ink/80;
+  }
+  .chip-soft {
+    @apply inline-flex items-center rounded-full bg-sky-light px-2.5 py-1 text-[0.72rem] font-semibold text-accent;
+  }
+  .badge-concept {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.08em] text-amber-700;
+  }
+
+  /* Surfaces ---------------------------------------------------- */
   .card {
     @apply rounded-[var(--radius-card)] border border-line bg-white;
     box-shadow: var(--shadow-soft);
   }
+  .card-hover {
+    @apply transition-[transform,box-shadow,border-color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-accent/30;
+  }
+  .card-hover:hover { box-shadow: var(--shadow-lift); }
+  .frame {
+    @apply overflow-hidden rounded-xl border border-line bg-white;
+    box-shadow: var(--shadow-window);
+  }
+  .icon-tile {
+    @apply grid size-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-accent to-primary text-white;
+    box-shadow: 0 10px 24px -10px rgb(8 127 184 / 0.6);
+  }
+  .icon-tile-soft {
+    @apply grid size-12 shrink-0 place-items-center rounded-2xl bg-sky-light text-accent ring-1 ring-accent/10;
+  }
+  .glass {
+    @apply border border-white/70 bg-white/75 backdrop-blur-md;
+    box-shadow: var(--shadow-soft);
+  }
+  .soft-panel {
+    @apply rounded-[1.75rem] bg-gradient-to-b from-sky-light to-sky-mist ring-1 ring-accent/5;
+  }
+
+  /* Forms ------------------------------------------------------- */
   .input {
     @apply w-full rounded-xl border border-line bg-white px-4 py-3 text-sm text-ink placeholder:text-slate-400 transition outline-none focus:border-secondary focus:ring-4 focus:ring-sky-100;
   }
   .label {
     @apply mb-1.5 block text-sm font-medium text-ink;
   }
+
+  /* Decoration -------------------------------------------------- */
+  .link-underline {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size 0.5s var(--ease-out-expo);
+  }
+  .link-underline:hover { background-size: 100% 1px; }
   .grid-bg {
     background-image:
-      linear-gradient(to right, rgb(14 165 233 / 0.07) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(14 165 233 / 0.07) 1px, transparent 1px);
-    background-size: 44px 44px;
+      linear-gradient(to right, rgb(8 127 184 / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(8 127 184 / 0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .dot-bg {
+    background-image: radial-gradient(rgb(8 127 184 / 0.14) 1px, transparent 1px);
+    background-size: 22px 22px;
   }
   .noise-mask {
     mask-image: radial-gradient(ellipse at center, black 40%, transparent 75%);
   }
+  .fade-x {
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  }
+  .hairline { @apply border-line; }
 }
 
 /* Lenis smooth scrolling */
@@ -165,6 +230,9 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
 .lenis.lenis-stopped { overflow: hidden; }
+
+/* Pause marquees on hover */
+.marquee-wrap:hover .marquee-track { animation-play-state: paused; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -174,3 +242,15 @@ html.lenis, html.lenis body { height: auto; }
     transition-duration: 0.001ms !important;
   }
 }
+
+/* CSS-only entrance used above the fold, so the hero paints without waiting for JS */
+@keyframes rise-in {
+  from { opacity: 0; transform: translate3d(0, 0.6em, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes word-in {
+  from { transform: translate3d(0, 105%, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+.rise-in { animation: rise-in 0.9s var(--ease-out-expo) both; }
+.word-in { display: inline-block; animation: word-in 1s var(--ease-out-expo) both; }

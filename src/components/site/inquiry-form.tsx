@@ -56,6 +56,7 @@ export function InquiryForm({ source = "contact_form", defaultService, title, su
 
   return (
     <div className={cn("card relative overflow-hidden p-6 sm:p-8", className)}>
+      <span aria-hidden className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-accent to-primary" />
       <AnimatePresence mode="wait">
         {state === "success" ? (
           <motion.div
@@ -79,7 +80,7 @@ export function InquiryForm({ source = "contact_form", defaultService, title, su
           <motion.form key="form" onSubmit={onSubmit} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} noValidate>
             {(title || subtitle) && (
               <div className="mb-6">
-                {title && <h3 className="text-2xl font-bold">{title}</h3>}
+                {title && <h3 className="font-display text-2xl font-bold tracking-[-0.025em]">{title}</h3>}
                 {subtitle && <p className="mt-2 text-sm text-muted">{subtitle}</p>}
               </div>
             )}
