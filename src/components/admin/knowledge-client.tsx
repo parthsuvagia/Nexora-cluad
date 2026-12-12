@@ -1,9 +1,9 @@
 "use client";
 
-import { Loader2, Power, RefreshCw, Sparkles, Trash2, Upload } from "lucide-react";
+import { Loader2, Power, RefreshCw, RotateCcw, Sparkles, Trash2, Upload } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useActionState, useState, useTransition } from "react";
-import { deleteDocument, deleteEntry, importStarterKnowledge, reindexAll, saveEntry, toggleDocument, toggleEntry, uploadDocument } from "@/app/admin/knowledge-actions";
+import { deleteDocument, deleteEntry, importStarterKnowledge, reindexAll, reindexDocument, reindexEntry, reindexFailed, saveEntry, toggleDocument, toggleEntry, uploadDocument } from "@/app/admin/knowledge-actions";
 import { btn } from "@/components/admin/ui";
 import { knowledgeCategories } from "@/content/starter-knowledge";
 import { cn } from "@/lib/utils";
@@ -55,10 +55,36 @@ export function EntryForm({ entry }: { entry?: { id: string; title: string; cate
   );
 }
 
-export function EntryRowActions({ id, enabled }: { id: string; enabled: boolean }) {
+function ReindexButton({ run }: { run: () => Promise<{ ok?: boolean; error?: string; message?: string }> }) {
+  const router = useRouter();
+  const [pending, start] = useTransition();
+  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  return (
+    <span className="flex items-center gap-1.5">
+      {msg && <span className={cn("max-w-[260px] text-xs", msg.ok ? "text-emerald-600" : "text-red-600")}>{msg.text}</span>}
+      <button
+        disabled={pending}
+        onClick={() =>
+          start(async () => {
+            const r = await run();
+            setMsg({ ok: !r.error, text: r.error || r.message || "Done" });
+            router.refresh();
+          })
+        }
+        className={cn(btn.small, "text-accent")}
+        title="Rebuild the search index for this item"
+      >
+        {pending ? <Loader2 className="size-3.5 animate-spin" /> : <RotateCcw className="size-3.5" />} Reindex
+      </button>
+    </span>
+  );
+}
+
+export function EntryRowActions({ id, enabled, needsIndex = false }: { id: string; enabled: boolean; needsIndex?: boolean }) {
   const [pending, start] = useTransition();
   return (
     <div className="flex items-center gap-1.5">
+      {needsIndex && <ReindexButton run={() => reindexEntry(id)} />}
       <button
         disabled={pending}
         onClick={() => start(() => toggleEntry(id, !enabled))}
@@ -94,6 +120,9 @@ export function KnowledgeBulkActions({ empty }: { empty: boolean }) {
       <button disabled={pending} onClick={() => run(importStarterKnowledge)} className={empty ? btn.primary : btn.secondary}>
         {pending ? <Loader2 className="size-4 animate-spin" /> : <Sparkles className="size-4" />} Import starter knowledge
       </button>
+      <button disabled={pending} onClick={() => run(reindexFailed)} className={btn.secondary} title="Index entries and documents whose indexing failed earlier, without creating duplicates">
+        <RotateCcw className="size-4" /> Retry failed indexing
+      </button>
       <button disabled={pending} onClick={() => run(reindexAll)} className={btn.secondary} title="Rebuild embeddings, e.g. after adding an embedding API key">
         <RefreshCw className="size-4" /> Re-index
       </button>
@@ -126,10 +155,11 @@ export function UploadForm() {
   );
 }
 
-export function DocumentActions({ id, enabled }: { id: string; enabled: boolean }) {
+export function DocumentActions({ id, enabled, canReindex = false }: { id: string; enabled: boolean; canReindex?: boolean }) {
   const [pending, start] = useTransition();
   return (
-    <div className="flex gap-1.5">
+    <div className="flex items-center gap-1.5">
+      {canReindex && <ReindexButton run={() => reindexDocument(id)} />}
       <button disabled={pending} onClick={() => start(() => toggleDocument(id, !enabled))} className={cn(btn.small, enabled ? "text-emerald-700" : "text-slate-500")}>
         <Power className="size-3.5" /> {enabled ? "On" : "Off"}
       </button>

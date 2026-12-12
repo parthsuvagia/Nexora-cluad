@@ -51,8 +51,12 @@ cp .env.example .env.local   # then fill in values (see below)
 ### 2.1 Database
 **Option A: hosted Supabase (recommended)**
 1. Create a project at [supabase.com](https://supabase.com).
-2. Open **SQL Editor**, paste the contents of `supabase/migrations/20261203000000_init.sql` and run it.
+2. Open **SQL Editor** and run every file in `supabase/migrations/` **in filename order**:
+   `20261203000000_init.sql`, then `20261212000000_data_api_grants_and_reindex.sql`.
    (Or with the CLI: `npx supabase link --project-ref <ref>` then `npx supabase db push`.)
+   The second file adds the explicit table grants that Supabase now requires (new tables are no longer
+   exposed to the Data API automatically) and the atomic `replace_knowledge_chunks()` indexing function.
+   Without it, knowledge indexing fails with `permission denied for table knowledge_chunks`.
 3. Copy **Project URL**, **anon/publishable key** and **service_role/secret key** from *Project Settings → API* into `.env.local`.
 
 **Option B: local Supabase**
@@ -158,6 +162,7 @@ scripts/create-admin.mjs
 ```
 
 ## 7. Security summary
+- Knowledge indexing: the server action verifies the admin (session + `admin_users`), then writes with the service-role client through `replace_knowledge_chunks()`, which swaps an item's chunks in one transaction. Failed items show **Reindex**, and **Retry failed indexing** re-processes them from Storage without duplicates. See `docs/knowledge-indexing.md`.
 - Service-role key used only in server code; the browser never talks to the database directly (RLS blocks anonymous access to every table).
 - Admin access = valid Supabase session **and** a row in `admin_users`, checked in the proxy, on every page and in every server action; RLS enforces the same rule in Postgres.
 - Chat sessions are authorised with a random per-conversation token (only its SHA-256 hash is stored).
